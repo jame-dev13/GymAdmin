@@ -7,6 +7,7 @@ import com.jame.dev.gymApp.features.auth.application.contract.JwtService;
 import com.jame.dev.gymApp.features.auth.application.support.helper.CookieHelper;
 import com.jame.dev.gymApp.features.auth.domain.exception.AuthenticationNullException;
 import com.jame.dev.gymApp.features.auth.domain.model.AuthPrincipal;
+import com.jame.dev.gymApp.features.customer.domain.repository.CustomerValidationRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.NonNull;
@@ -30,9 +31,13 @@ public class CustomOAuth2AuthenticationHandler implements AuthenticationSuccessH
 
    private final JwtService jwt;
    private final CookieHelper cookieHelper;
+   private final CustomerValidationRepository cvr;
 
-   @Value("${app.auth.redirect-url}")
-   private String REDIRECT_URL;
+   @Value("${app.auth.redirect-url.oauth2.welcome}")
+   private String REDIRECT_URL_WELCOME;
+
+   @Value("${app.auth.redirect-url.oauth2.home}")
+   private String REDIRECT_URL_HOME;
 
    @Override
    @AuditLog(
@@ -58,8 +63,10 @@ public class CustomOAuth2AuthenticationHandler implements AuthenticationSuccessH
       response.addHeader(HttpHeaders.SET_COOKIE, refreshCookie.toString());
       request.getSession(false);
 
+      final boolean isCustomer = cvr.existsById(principal.id());
+
       try {
-         response.sendRedirect(REDIRECT_URL);
+         response.sendRedirect(isCustomer ? REDIRECT_URL_HOME : REDIRECT_URL_WELCOME);
       } catch (IOException e) {
          throw new RuntimeException("Cannot send redirect.", e);
       }
