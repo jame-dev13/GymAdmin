@@ -1,6 +1,7 @@
 package com.jame.dev.gymApp.features.comments.application.service.query;
 
 import com.jame.dev.gymApp.application.dto.SliceDto;
+import com.jame.dev.gymApp.features.auth.domain.model.AuthPrincipal;
 import com.jame.dev.gymApp.features.comments.application.response.CommentReplyResponse;
 import com.jame.dev.gymApp.features.comments.application.support.mapper.CommentMapper;
 import com.jame.dev.gymApp.features.comments.application.usecase.query.GetCommentReplyPageUseCase;
@@ -28,11 +29,11 @@ public class GetCommentReplyPageUseCaseService implements GetCommentReplyPageUse
       keyGenerator = "pageKeyGenerator",
       unless = "#result == null || #result.content.isEmpty()"
    )
-   public SliceDto<CommentReplyResponse> getCommentReplyPage(UUID commentId, Pageable pageable) {
+   public SliceDto<CommentReplyResponse> getCommentReplyPage(UUID commentId, Pageable pageable, AuthPrincipal principal) {
       final Slice<CommentReply> commentReplies = queryRepository.findAllRepliesFor(commentId, pageable);
       final List<CommentReplyResponse> content = commentReplies.getContent()
          .stream()
-         .map(commentMapper::replyToResponse)
+         .map(cr -> commentMapper.replyToResponse(cr, principal))
          .toList();
       return new SliceDto<>(
          content,

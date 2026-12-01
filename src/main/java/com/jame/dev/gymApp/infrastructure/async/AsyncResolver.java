@@ -17,4 +17,12 @@ public class AsyncResolver {
          throw new RuntimeException("Timeout reached.", e);
       }
    }
+
+   public static void runAsync(final Supplier<Void> consumer, final long timeoutSeconds) {
+      CompletableFuture.supplyAsync(consumer)
+         .orTimeout(timeoutSeconds, TimeUnit.SECONDS)
+         .exceptionally(ex -> {
+            throw new RuntimeException("Timeout reached, try again latter", ex);
+         });
+   }
 }

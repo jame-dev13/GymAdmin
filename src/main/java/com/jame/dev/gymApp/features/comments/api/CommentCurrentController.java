@@ -51,7 +51,7 @@ public class CommentCurrentController {
    @GetMapping
    public ResponseEntity<Page<CommentResponse>> getPage(
       @AuthenticationPrincipal final AuthPrincipal principal,
-      @PageableDefault final Pageable pageable,
+      @PageableDefault(sort = "creation", direction = Sort.Direction.DESC) final Pageable pageable,
       @RequestParam(required = false, value = "search") final String search
    ) {
       final var pageDto = getCurrentCommentPageUseCase.getPage(principal, pageable, search);
@@ -62,9 +62,10 @@ public class CommentCurrentController {
    @GetMapping("/{commentId}/replies")
    public ResponseEntity<Slice<CommentReplyResponse>> getCommentReplies(
       @NotNull @PathVariable("commentId") UUID commentId,
-      @PageableDefault(sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable
+      @PageableDefault(sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable,
+      @NotNull @AuthenticationPrincipal AuthPrincipal principal
    ) {
-      final var sliceDto = getCommentReplyPageUseCase.getCommentReplyPage(commentId, pageable);
+      final var sliceDto = getCommentReplyPageUseCase.getCommentReplyPage(commentId, pageable, principal);
       return ResponseEntity.ok(sliceResponseMapper.from(sliceDto, pageable));
    }
 

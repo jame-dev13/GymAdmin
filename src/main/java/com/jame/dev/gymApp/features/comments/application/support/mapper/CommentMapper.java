@@ -9,6 +9,7 @@ import com.jame.dev.gymApp.features.comments.domain.model.CommentDocument;
 import com.jame.dev.gymApp.features.comments.domain.model.CommentReply;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.Mappings;
 
 @Mapper(componentModel = "spring")
 public interface CommentMapper {
@@ -18,7 +19,12 @@ public interface CommentMapper {
    @Mapping(target = "hasReplies", expression = "java(mapHasReplies(commentDocument))")
    CommentResponse toResponse(CommentDocument commentDocument);
 
-   CommentReplyResponse replyToResponse(CommentReply reply);
+   @Mappings(value = {
+      @Mapping(target = "replyId", source = "reply.replyId"),
+      @Mapping(target = "editedAt", source = "reply.updatedAt"),
+      @Mapping(target = "isOwner", expression = "java(mapIsReplyOwner(reply, principal))"),
+   })
+   CommentReplyResponse replyToResponse(CommentReply reply, AuthPrincipal principal);
 
    @Mapping(target = "editedAt", source = "updatedAt")
    CommentPublic toPublicResponse(CommentDocument commentDocument);
@@ -35,5 +41,9 @@ public interface CommentMapper {
 
    default boolean mapIsOwner(CommentDocument commentDocument, AuthPrincipal principal) {
       return commentDocument.getAuthorId().longValue() == principal.id();
+   }
+
+   default boolean mapIsReplyOwner(CommentReply reply, AuthPrincipal principal) {
+      return reply.from().equals(principal.username());
    }
 }
