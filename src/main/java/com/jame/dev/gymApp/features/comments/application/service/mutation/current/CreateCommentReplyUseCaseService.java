@@ -8,7 +8,7 @@ import com.jame.dev.gymApp.features.comments.domain.model.CommentReply;
 import com.jame.dev.gymApp.features.comments.domain.repository.CommentMutationRepository;
 import com.jame.dev.gymApp.features.comments.domain.repository.CommentQueryRepository;
 import com.jame.dev.gymApp.features.comments.infrastructure.annotation.OffenseFilter;
-import com.jame.dev.gymApp.features.comments.infrastructure.cache.EvictRepliesOnSave;
+import com.jame.dev.gymApp.features.comments.infrastructure.cache.EvictReplies;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -22,7 +22,7 @@ public class CreateCommentReplyUseCaseService implements CreateCommentReplyUseCa
 
    @Override
    @OffenseFilter
-   @EvictRepliesOnSave
+   @EvictReplies
    public void createReply(UUID commentId, CommentReplyRequest commentReplyRequest, AuthPrincipal principal) {
       final var comment = queryRepository.findById(commentId)
          .orElseThrow(() -> new NotFoundException("Comment not found."));

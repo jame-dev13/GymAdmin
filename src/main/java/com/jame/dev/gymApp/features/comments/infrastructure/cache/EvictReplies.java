@@ -13,7 +13,7 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.METHOD)
 @Caching(
-   evict = @CacheEvict(value = CommentCacheValues.REPLIES, keyGenerator = "appKeyGenerator")
+   evict = @CacheEvict(value = CommentCacheValues.REPLIES, keyGenerator = "appKeyGenerator", allEntries = true)
 )
-public @interface EvictRepliesOnSave {
+public @interface EvictReplies {
 }

@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 import org.springframework.data.mongodb.core.index.IndexDirection;
 import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 import org.springframework.data.mongodb.core.mapping.MongoId;
@@ -14,6 +13,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.stream.IntStream;
 
 @Getter
 @Setter
@@ -46,7 +46,6 @@ public class CommentDocument {
    @Field("replies")
    @JsonIgnore
    @Builder.Default
-   @DBRef(lazy = true)
    private List<CommentReply> replies = new LinkedList<>();
 
    @Field("createdAt")
@@ -72,36 +71,20 @@ public class CommentDocument {
 
    public void addReply(CommentReply reply) {
       this.replies.addLast(reply);
-      this.setReplies(replies);
    }
 
    public boolean setReply(String replyId, CommentReply newReply) {
-      final var reply = this.replies.stream()
-         .filter(cr -> cr.replyId().equals(replyId))
+      final var index = IntStream.range(0, this.replies.size())
+         .filter(i -> this.replies.get(i).replyId().equals(replyId))
          .findFirst()
-         .orElse(null);
-
-      if(reply == null) return false;
-
-      final int index = this.replies.indexOf(reply);
+         .orElse(-1);
+      if (index < 0) return false;
 
       this.replies.set(index, newReply);
-
-      this.setReplies(replies);
       return true;
    }
 
    public boolean removeReply(String replyId) {
-      final var reply = this.replies.stream()
-         .filter(cr -> cr.replyId().equals(replyId))
-         .findFirst()
-         .orElse(null);
-
-      if(reply == null) return false;
-
-      this.replies.remove(reply);
-      this.setReplies(replies);
-
-      return true;
+      return this.replies.removeIf(r -> r.replyId().equals(replyId));
    }
 }
