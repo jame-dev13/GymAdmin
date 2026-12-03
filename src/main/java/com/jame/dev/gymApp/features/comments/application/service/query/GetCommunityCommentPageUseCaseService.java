@@ -2,7 +2,7 @@ package com.jame.dev.gymApp.features.comments.application.service.query;
 
 import com.jame.dev.gymApp.application.dto.PageDto;
 import com.jame.dev.gymApp.features.auth.domain.model.AuthPrincipal;
-import com.jame.dev.gymApp.features.comments.application.response.CommunityCommentResponse;
+import com.jame.dev.gymApp.features.comments.application.response.CommentResponse;
 import com.jame.dev.gymApp.features.comments.application.support.factory.CommentFactory;
 import com.jame.dev.gymApp.features.comments.application.usecase.GetCommunityCommentPageUseCase;
 import com.jame.dev.gymApp.features.comments.domain.repository.CommentQueryRepository;
@@ -26,7 +26,7 @@ public class GetCommunityCommentPageUseCaseService implements GetCommunityCommen
       keyGenerator = "pageKeyGenerator",
       unless = "#result == null || #result.content.isEmpty()"
    )
-   public PageDto<CommunityCommentResponse> getCommunityPage(Pageable pageable, AuthPrincipal principal) {
+   public PageDto<CommentResponse> getCommunityPage(Pageable pageable, AuthPrincipal principal) {
       final var documentPage = queryRepository.findAll(commentSortPropertyResolver.resolve(pageable));
       return commentFactory.fromPage(documentPage, principal);
    }

@@ -7,6 +7,7 @@ import lombok.Builder;
 import java.time.Instant;
 import java.util.UUID;
 
+@Deprecated
 @Builder
 public record CommunityCommentResponse(
    @JsonProperty("commentId") UUID commentId,
