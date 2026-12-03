@@ -2,9 +2,9 @@ package com.jame.dev.gymApp.features.comments.application.usecase;
 
 import com.jame.dev.gymApp.application.dto.PageDto;
 import com.jame.dev.gymApp.features.auth.domain.model.AuthPrincipal;
-import com.jame.dev.gymApp.features.comments.application.response.CommunityCommentResponse;
+import com.jame.dev.gymApp.features.comments.application.response.CommentResponse;
 import org.springframework.data.domain.Pageable;
 
 public interface GetCommunityCommentPageUseCase {
-   PageDto<CommunityCommentResponse> getCommunityPage(final Pageable pageable, final AuthPrincipal principal);
+   PageDto<CommentResponse> getCommunityPage(final Pageable pageable, final AuthPrincipal principal);
 }

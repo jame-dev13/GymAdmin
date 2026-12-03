@@ -1,7 +1,7 @@
 package com.jame.dev.gymApp.features.comments.api;
 
 import com.jame.dev.gymApp.features.auth.domain.model.AuthPrincipal;
-import com.jame.dev.gymApp.features.comments.application.response.CommunityCommentResponse;
+import com.jame.dev.gymApp.features.comments.application.response.CommentResponse;
 import com.jame.dev.gymApp.features.comments.application.usecase.GetCommunityCommentPageUseCase;
 import com.jame.dev.gymApp.infrastructure.page.mapper.PageResponseMapper;
 import jakarta.validation.constraints.NotNull;
@@ -27,7 +27,7 @@ public class CommentCommunityController {
    private final PageResponseMapper pageResponseMapper;
 
    @GetMapping
-   public ResponseEntity<Page<CommunityCommentResponse>> getCommunityCommentPage(
+   public ResponseEntity<Page<CommentResponse>> getCommunityCommentPage(
       @PageableDefault(sort = "creation") final Pageable pageable,
       @NotNull @AuthenticationPrincipal AuthPrincipal principal
    ) {

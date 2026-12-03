@@ -19,6 +19,12 @@ public interface CommentMapper {
    @Mapping(target = "hasReplies", expression = "java(mapHasReplies(commentDocument))")
    CommentResponse toResponse(CommentDocument commentDocument);
 
+   @Mapping(target = "commentId", source = "commentDocument.id")
+   @Mapping(target = "editedAt", source = "commentDocument.updatedAt")
+   @Mapping(target = "hasReplies", expression = "java(mapHasReplies(commentDocument))")
+   @Mapping(target = "isOwner", expression = "java(mapIsOwner(commentDocument, principal))")
+   CommentResponse toResponse(CommentDocument commentDocument, AuthPrincipal principal);
+
    @Mappings(value = {
       @Mapping(target = "replyId", source = "reply.replyId"),
       @Mapping(target = "editedAt", source = "reply.updatedAt"),
@@ -29,6 +35,7 @@ public interface CommentMapper {
    @Mapping(target = "editedAt", source = "updatedAt")
    CommentPublic toPublicResponse(CommentDocument commentDocument);
 
+   @Deprecated
    @Mapping(target = "commentId", source = "commentDocument.id")
    @Mapping(target = "editedAt", source = "commentDocument.updatedAt")
    @Mapping(target = "hasReplies", expression = "java(mapHasReplies(commentDocument))")

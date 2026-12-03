@@ -36,6 +36,6 @@ public class GetCurrentCommentPageUseCaseService implements GetCurrentCommentPag
          commentSortPropertyResolver.resolve(pageable),
          search
       );
-      return commentFactory.fromPage(commentPage);
+      return commentFactory.fromPage(commentPage, principal);
    }
 }

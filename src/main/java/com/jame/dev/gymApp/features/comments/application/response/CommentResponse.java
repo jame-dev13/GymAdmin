@@ -16,6 +16,7 @@ public record CommentResponse(
    @JsonProperty("rate") Double rate,
    @JsonProperty("createdAt") Instant createdAt,
    @JsonProperty("editedAt") Instant editedAt,
-   @JsonProperty("hasReplies") boolean hasReplies
+   @JsonProperty("hasReplies") boolean hasReplies,
+   @JsonProperty("isOwner") boolean isOwner
 ) {
 }
