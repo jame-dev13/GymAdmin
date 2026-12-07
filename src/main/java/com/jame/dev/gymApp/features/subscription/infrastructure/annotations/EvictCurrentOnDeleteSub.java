@@ -17,8 +17,7 @@ import static com.jame.dev.gymApp.application.model.CacheValues.SUBSCRIPTIONS;
 @Inherited
 @Documented
 @Caching(evict = {
-   @CacheEvict(value = {SUBSCRIPTIONS, CacheMetricValues.OVERVIEW, CacheEvolutionMetricsValues.SUBSCRIBER_EVOLUTION, CacheValues.PAYMENTS, SubscriberNotificationCacheValues.VALUE }, allEntries = true),
-   @CacheEvict(value = SUBSCRIPTION, keyGenerator = "appKeyGenerator"),
+   @CacheEvict(value = {SUBSCRIPTIONS, SUBSCRIPTION, CacheMetricValues.OVERVIEW, CacheEvolutionMetricsValues.SUBSCRIBER_EVOLUTION, CacheValues.PAYMENTS, SubscriberNotificationCacheValues.VALUE }, allEntries = true),
 })
 public @interface EvictCurrentOnDeleteSub {
 }
