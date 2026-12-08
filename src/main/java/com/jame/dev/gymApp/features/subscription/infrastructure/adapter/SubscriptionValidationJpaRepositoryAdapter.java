@@ -7,6 +7,8 @@ import com.jame.dev.gymApp.features.subscription.infrastructure.persistence.Subs
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.Set;
+
 @Repository
 @RequiredArgsConstructor
 public class SubscriptionValidationJpaRepositoryAdapter implements SubscriptionValidationRepository {
@@ -40,5 +42,10 @@ public class SubscriptionValidationJpaRepositoryAdapter implements SubscriptionV
    @Override
    public boolean existsByCustomerEmailAndStatus(String username, SubscriptionStatus status) {
       return subscriptionRepository.existsByCustomer_User_EmailAndStatus(username, status);
+   }
+
+   @Override
+   public boolean existsByCustomerIdAndStatusIn(Long customerId, Set<SubscriptionStatus> statuses) {
+      return subscriptionRepository.existsByCustomer_IdAndStatusIn(customerId, statuses);
    }
 }
