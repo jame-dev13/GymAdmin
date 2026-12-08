@@ -3,6 +3,8 @@ package com.jame.dev.gymApp.features.subscription.domain.repository;
 import com.jame.dev.gymApp.features.customer.domain.model.CustomerEntity;
 import com.jame.dev.gymApp.features.subscription.domain.model.SubscriptionStatus;
 
+import java.util.Set;
+
 public interface SubscriptionValidationRepository {
 
    boolean existsById(final long id);
@@ -16,4 +18,6 @@ public interface SubscriptionValidationRepository {
    boolean existsByCustomerEmail(final String username);
 
    boolean existsByCustomerEmailAndStatus(final String username, SubscriptionStatus status);
+
+   boolean existsByCustomerIdAndStatusIn(final Long customerId, Set<SubscriptionStatus> statuses);
 }

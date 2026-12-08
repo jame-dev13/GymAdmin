@@ -15,6 +15,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public interface SubscriptionRepository extends CustomJpaRepository<SubscriptionEntity, Long> {
    @Query("""
@@ -84,4 +85,5 @@ public interface SubscriptionRepository extends CustomJpaRepository<Subscription
       """)
    List<SubscriptionEndingNotification> findSubscriptionEndings();
 
+   boolean existsByCustomer_IdAndStatusIn(final Long customerId, final Set<SubscriptionStatus> statuses);
 }

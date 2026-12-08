@@ -11,6 +11,8 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
 
+import java.util.Set;
+
 @Slf4j
 @Aspect
 @Component
@@ -18,7 +20,6 @@ import org.springframework.stereotype.Component;
 public class CheckSubscriberAspect {
 
    private final SubscriptionValidationRepository subscriptionValidationRepository;
-
 
    @Around(
       value = """
@@ -33,7 +34,7 @@ public class CheckSubscriberAspect {
          throw new SubscriberException(username + " is not a subscriber.");
       }
 
-      if (!subscriptionValidationRepository.existsByCustomerEmailAndStatus(username, SubscriptionStatus.PAID)) {
+      if (!subscriptionValidationRepository.existsByCustomerIdAndStatusIn(principal.id(), Set.of(SubscriptionStatus.PAID, SubscriptionStatus.RENEWED))) {
          throw new SubscriberException(username + " doesn't have a valid subscription.");
       }
 
