@@ -52,6 +52,7 @@ public class WebSecurityConfig {
             .requestMatchers("/oauth2/**", "/login/oauth2/**", "/oauth2/authorization/**").permitAll()
             .requestMatchers("/error").permitAll()
             .requestMatchers("/favicon.ico").permitAll()
+            .requestMatchers("/actuator/health").permitAll()
             .requestMatchers(HttpMethod.POST, "/app/v1/checkout/webhook/stripe").permitAll()
             .requestMatchers("/public/**").permitAll()
             .anyRequest().authenticated()
@@ -98,6 +99,7 @@ public class WebSecurityConfig {
             .requestMatchers("/oauth2/**", "/login/oauth2/**", "/oauth2/authorization/**").permitAll()
             .requestMatchers("/error").permitAll()
             .requestMatchers("/favicon.ico").permitAll()
+            .requestMatchers("/actuator/health").permitAll()
             .requestMatchers(HttpMethod.POST, "/app/v1/checkout/webhook/stripe").permitAll()
             .anyRequest().authenticated()
          )
@@ -111,15 +113,13 @@ public class WebSecurityConfig {
                .headerValue(XXssProtectionHeaderWriter.HeaderValue.ENABLED_MODE_BLOCK))
             .contentSecurityPolicy(csp -> csp
                .policyDirectives(
-                  """
-                     default-src 'self';
-                     script-src 'self';
-                     style-src 'self' https://fonts.googleapis.com;
-                     font-src 'self' https://fonts.gstatic.com;
-                     img-src 'self' data:;
-                     connect-src 'self';
-                     frame-ancestors 'none';
-                     """))
+                  "default-src 'self'; "
+                     + "script-src 'self'; "
+                     + "style-src 'self' https://fonts.googleapis.com; "
+                     + "font-src 'self' https://fonts.gstatic.com; "
+                     + "img-src 'self' data:; "
+                     + "connect-src 'self'; "
+                     + "frame-ancestors 'none';"))
             .frameOptions(HeadersConfigurer.FrameOptionsConfig::deny)
             .permissionsPolicy(permissions -> permissions
                .policy("camera=(), microphone=(), geolocation=()"))
