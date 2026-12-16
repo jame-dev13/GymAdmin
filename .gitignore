@@ -36,3 +36,5 @@ build/
 ### secrets ###
 *.txt
 /secrets
+
+!.env.example

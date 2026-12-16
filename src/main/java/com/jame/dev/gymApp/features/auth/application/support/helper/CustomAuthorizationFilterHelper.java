@@ -34,7 +34,8 @@ public class CustomAuthorizationFilterHelper {
    }
 
    public boolean isPublicDoor (HttpServletRequest request) {
-      return request.getRequestURI().startsWith("/public");
+      final String uri = request.getRequestURI();
+      return uri.startsWith("/public") || uri.startsWith("/actuator/health");
    }
 
    public boolean isStripeWebHook(final HttpServletRequest request) {

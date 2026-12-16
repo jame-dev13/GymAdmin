@@ -14,4 +14,8 @@ target/
 *.log
 .DS_Store
 
+# Secrets are mounted at runtime and must never enter the build context
+secrets/
+prepare-secrets.sh
+.infisical.yaml
 .env*
