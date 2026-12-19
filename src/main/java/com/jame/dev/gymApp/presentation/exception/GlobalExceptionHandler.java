@@ -9,6 +9,9 @@ import com.jame.dev.gymApp.features.comments.domain.exception.InappropriateLangu
 import com.jame.dev.gymApp.features.customer.domain.exception.CustomerNotFoundException;
 import com.jame.dev.gymApp.features.notification.domain.exception.NotificationException;
 import com.jame.dev.gymApp.features.notification.domain.exception.SubscriberException;
+import com.jame.dev.gymApp.features.payments.infrastructure.stripe.exception.StripePayloadException;
+import com.jame.dev.gymApp.features.payments.infrastructure.stripe.exception.StripeSessionException;
+import com.jame.dev.gymApp.features.payments.infrastructure.stripe.exception.StripeSessionSignatureVerificationException;
 import com.jame.dev.gymApp.features.subscription.domain.exception.*;
 import com.jame.dev.gymApp.features.user.domain.exception.*;
 import jakarta.servlet.http.HttpServletRequest;
@@ -423,5 +426,15 @@ public class GlobalExceptionHandler {
    @ExceptionHandler(InappropriateLanguageException.class)
    public ResponseEntity<ApiErrorResponse> handleInappropriateLanguageException(InappropriateLanguageException ex, HttpServletRequest request) {
       return responseFactory.of(ApiErrorKind.VALIDATION_FAILURE, ex, request);
+   }
+
+   @ExceptionHandler(StripePayloadException.class)
+   public ResponseEntity<ApiErrorResponse> handleStripePayloadException(StripePayloadException ex, HttpServletRequest request) {
+      return responseFactory.of(ApiErrorKind.ILLEGAL_ARGUMENT, ex, request);
+   }
+
+   @ExceptionHandler(StripeSessionSignatureVerificationException.class)
+   public ResponseEntity<ApiErrorResponse> handleStripeSessionSignatureVerificationException(StripeSessionSignatureVerificationException ex, HttpServletRequest request) {
+      return responseFactory.of(ApiErrorKind.INTERNAL_FAILURE, ex, request);
    }
 }

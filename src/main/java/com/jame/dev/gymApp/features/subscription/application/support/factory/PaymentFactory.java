@@ -1,11 +1,10 @@
 package com.jame.dev.gymApp.features.subscription.application.support.factory;
 
 import com.jame.dev.gymApp.application.dto.PageDto;
-import com.jame.dev.gymApp.features.subscription.api.response.PaymentResponse;
-import com.jame.dev.gymApp.features.subscription.domain.event.StripeSessionPaymentEvent;
-import com.jame.dev.gymApp.features.subscription.domain.model.PaymentEntity;
-import com.jame.dev.gymApp.features.subscription.domain.model.PaymentMethod;
-import com.jame.dev.gymApp.features.subscription.infrastructure.payment.mapper.PaymentMapper;
+import com.jame.dev.gymApp.features.payments.domain.event.PaymentEvent;
+import com.jame.dev.gymApp.features.payments.domain.model.Payment;
+import com.jame.dev.gymApp.features.payments.domain.model.PaymentMethod;
+import com.jame.dev.gymApp.features.payments.infrastructure.persistence.PaymentEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
@@ -13,9 +12,8 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class PaymentFactory {
-   private final PaymentMapper paymentMapper;
 
-   public PaymentEntity from(StripeSessionPaymentEvent paymentEvent) {
+   public PaymentEntity from(PaymentEvent paymentEvent) {
       return PaymentEntity.builder()
          .stripeSessionId(paymentEvent.sessionId())
          .stripePaymentIntentId(paymentEvent.intentId())
@@ -29,12 +27,9 @@ public class PaymentFactory {
          .build();
    }
 
-   public PageDto<PaymentResponse> fromPage(Page<PaymentEntity> page) {
-      return PageDto.<PaymentResponse>builder()
-         .content(page.getContent()
-            .stream()
-            .map(paymentMapper::toResponse)
-            .toList())
+   public PageDto<Payment> fromPage(Page<Payment> page) {
+      return PageDto.<Payment>builder()
+         .content(page.getContent())
          .page(page.getNumber())
          .size(page.getSize())
          .totalElements(page.getTotalElements())

@@ -7,7 +7,7 @@ import com.jame.dev.gymApp.features.subscription.api.response.SubscriptionRespon
 import com.jame.dev.gymApp.features.subscription.application.contract.SubscriptionFactory;
 import com.jame.dev.gymApp.features.subscription.application.usecases.mutation.FinalizeSubscriptionUseCase;
 import com.jame.dev.gymApp.features.subscription.domain.exception.SubscriptionNotFoundException;
-import com.jame.dev.gymApp.features.subscription.domain.model.PaymentStatus;
+import com.jame.dev.gymApp.features.payments.domain.model.PaymentStatus;
 import com.jame.dev.gymApp.features.subscription.domain.model.SubscriptionEntity;
 import com.jame.dev.gymApp.features.subscription.domain.model.SubscriptionStatus;
 import com.jame.dev.gymApp.features.subscription.domain.repository.SubscriptionMutationRepository;
@@ -52,10 +52,7 @@ public class FinalizeSubscriptionUseCaseService implements FinalizeSubscriptionU
       Optional.ofNullable(subscription.getPayments())
          .filter(Predicate.not(List::isEmpty))
          .map(List::getLast)
-         .ifPresent(p -> {
-            p.setStatus(PaymentStatus.FINALIZED);
-            p.setUpdatedAt(updatedAt);
-         });
+         .ifPresent(p -> p.setStatus(PaymentStatus.FINALIZED));
 
       subscription.setStatus(SubscriptionStatus.FINALIZED);
       final SubscriptionEntity subscriptionEntity = subscriptionMutationRepository.save(subscription);

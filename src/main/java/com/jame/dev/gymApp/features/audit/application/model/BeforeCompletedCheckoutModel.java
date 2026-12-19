@@ -1,6 +1,6 @@
 package com.jame.dev.gymApp.features.audit.application.model;
 
-import com.jame.dev.gymApp.features.subscription.domain.model.PaymentStatus;
+import com.jame.dev.gymApp.features.payments.domain.model.PaymentStatus;
 import lombok.Builder;
 
 import java.math.BigDecimal;

@@ -1,14 +1,14 @@
 package com.jame.dev.gymApp.features.audit.application.support.strategy.state.before;
 
-import com.jame.dev.gymApp.domain.exception.NotFoundException;
 import com.jame.dev.gymApp.features.audit.application.model.AuditExecutionContext;
 import com.jame.dev.gymApp.features.audit.application.model.BeforeCompletedCheckoutModel;
 import com.jame.dev.gymApp.features.audit.domain.exception.AuditResolverException;
 import com.jame.dev.gymApp.features.audit.domain.model.AuditLogAction;
 import com.jame.dev.gymApp.features.audit.infrastructure.audit_strategy.AuditBeforeResolver;
 import com.jame.dev.gymApp.features.audit.infrastructure.spel_evaluator.AuditLogExpressionEvaluator;
-import com.jame.dev.gymApp.features.subscription.domain.event.CompletedCheckoutEvent;
-import com.jame.dev.gymApp.features.subscription.domain.repository.PaymentQueryRepository;
+import com.jame.dev.gymApp.features.payments.domain.event.CompletedCheckoutEvent;
+import com.jame.dev.gymApp.features.payments.domain.exception.PaymentNotFoundException;
+import com.jame.dev.gymApp.features.payments.domain.repository.PaymentQueryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -32,11 +32,11 @@ public class CheckoutCompletedAuditBeforeResolver implements AuditBeforeResolver
       }
 
       final var payment = paymentQueryRepository.findByStripeSessionId(event.stripeSessionId())
-         .orElseThrow(() -> new NotFoundException("Payment not found."));
+         .orElseThrow(PaymentNotFoundException::new);
 
       context.setInput(
          BeforeCompletedCheckoutModel.builder()
-            .paymentStatus(payment.getStatus())
+            .paymentStatus(payment.getPaymentStatus())
             .customerEmail(event.customerEmail())
             .amount(payment.getAmount())
             .build()
