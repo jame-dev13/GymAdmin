@@ -1,6 +1,10 @@
 package com.jame.dev.gymApp.features.subscription.api;
 
-import com.jame.dev.gymApp.features.subscription.api.request.PaymentRequest;
+import com.jame.dev.gymApp.features.payments.application.command.PaymentCommand;
+import com.jame.dev.gymApp.features.payments.application.usecase.mutation.CompleteCheckoutUC;
+import com.jame.dev.gymApp.features.payments.application.usecase.mutation.CreatePaymentUC;
+import com.jame.dev.gymApp.features.payments.domain.event.CompletedCheckoutEvent;
+import com.jame.dev.gymApp.features.payments.domain.model.PaymentPhysicMeta;
 import com.jame.dev.gymApp.features.subscription.api.request.SubscriptionRequest;
 import com.jame.dev.gymApp.features.subscription.api.response.SubscriptionAboutToEndResponse;
 import com.jame.dev.gymApp.features.subscription.api.response.SubscriptionResponse;
@@ -8,8 +12,6 @@ import com.jame.dev.gymApp.features.subscription.application.usecases.mutation.*
 import com.jame.dev.gymApp.features.subscription.application.usecases.query.GetByIdSubscriptionUseCase;
 import com.jame.dev.gymApp.features.subscription.application.usecases.query.GetPageSubscriptionUseCase;
 import com.jame.dev.gymApp.features.subscription.application.usecases.query.GetSubsAboutToEndPageUseCase;
-import com.jame.dev.gymApp.features.subscription.domain.event.CompletedCheckoutEvent;
-import com.jame.dev.gymApp.features.subscription.domain.model.PaymentPhysicMeta;
 import com.jame.dev.gymApp.infrastructure.annotation.Minimum;
 import com.jame.dev.gymApp.infrastructure.annotation.NotNullObject;
 import com.jame.dev.gymApp.infrastructure.page.mapper.PageResponseMapper;
@@ -44,8 +46,8 @@ public class SubscriptionAdministrationController {
    private final RenewSubscriptionUseCase subscriptionRenew;
    private final FinalizeSubscriptionUseCase subscriptionFinalize;
    private final SoftDeleteSubscriptionByIdUseCase subscriptionSoftDelete;
-   private final CreatePaymentUseCase createPaymentUseCase;
-   private final CompletedCheckoutUseCase completedCheckoutUseCase;
+   private final CreatePaymentUC createPaymentUseCase;
+   private final CompleteCheckoutUC completedCheckoutUseCase;
    private final GetSubsAboutToEndPageUseCase subscriptionAboutToEnd;
    private final PageResponseMapper pageResponseMapper;
 
@@ -95,7 +97,7 @@ public class SubscriptionAdministrationController {
       log.info("checkout event created.");
 
       createPaymentUseCase.create(
-         PaymentRequest.builder()
+         PaymentCommand.builder()
             .sessionId(checkoutEvent.stripeSessionId())
             .intentId(checkoutEvent.stripePaymentIntentId())
             .subscriptionSessionId(checkoutEvent.stripeSubscriptionId())
@@ -104,7 +106,7 @@ public class SubscriptionAdministrationController {
             .build()
       );
 
-      final var checkoutResult = completedCheckoutUseCase.execute(checkoutEvent);
+      final var checkoutResult = completedCheckoutUseCase.checkout(checkoutEvent);
 
       return ResponseEntity.created(location)
          .body(checkoutResult.subscription());

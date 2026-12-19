@@ -10,7 +10,7 @@ import com.jame.dev.gymApp.features.subscription.api.SubscriptionCurrentControll
 import com.jame.dev.gymApp.features.subscription.api.request.SubscriptionCurrentRequest;
 import com.jame.dev.gymApp.features.subscription.api.response.SubscriptionCheckoutResponse;
 import com.jame.dev.gymApp.features.subscription.api.response.SubscriptionResponse;
-import com.jame.dev.gymApp.features.subscription.application.contract.StripeCheckoutService;
+import com.jame.dev.gymApp.features.payments.application.contract.PaymentCheckoutService;
 import com.jame.dev.gymApp.features.subscription.application.dto.PeriodResponse;
 import com.jame.dev.gymApp.features.subscription.application.usecases.mutation.CreatePaymentUseCase;
 import com.jame.dev.gymApp.features.subscription.application.usecases.mutation.current.CreateCurrentSubscriptionUseCase;
@@ -20,7 +20,7 @@ import com.jame.dev.gymApp.features.subscription.application.usecases.mutation.c
 import com.jame.dev.gymApp.features.subscription.application.usecases.query.GetSubscriptionByCurrentUseCase;
 import com.jame.dev.gymApp.features.subscription.domain.exception.PricingNotFoundException;
 import com.jame.dev.gymApp.features.subscription.domain.exception.RenewSubscriptionException;
-import com.jame.dev.gymApp.features.subscription.domain.exception.StripeSessionException;
+import com.jame.dev.gymApp.features.payments.infrastructure.stripe.exception.StripeSessionException;
 import com.jame.dev.gymApp.features.subscription.domain.model.Membership;
 import com.jame.dev.gymApp.features.subscription.domain.model.Period;
 import com.jame.dev.gymApp.features.subscription.domain.model.SubscriptionStatus;
@@ -97,7 +97,7 @@ class SubscriptionCurrentControllerTest {
    private DeleteCurrentSubscriptionUseCase subscriptionDelete;
 
    @MockitoBean
-   private StripeCheckoutService stripeCheckoutService;
+   private PaymentCheckoutService stripeCheckoutService;
 
    @MockitoBean
    private CreatePaymentUseCase createPaymentUseCase;

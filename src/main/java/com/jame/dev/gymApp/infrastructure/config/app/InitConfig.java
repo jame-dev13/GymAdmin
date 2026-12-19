@@ -4,9 +4,13 @@ import com.jame.dev.gymApp.features.auth.application.contract.verification.Verif
 import com.jame.dev.gymApp.features.auth.application.model.AuthProvider;
 import com.jame.dev.gymApp.features.customer.domain.model.CustomerEntity;
 import com.jame.dev.gymApp.features.customer.infrastructure.persistence.CustomerRepository;
+import com.jame.dev.gymApp.features.payments.domain.model.PaymentMethod;
+import com.jame.dev.gymApp.features.payments.domain.model.PaymentPhysicMeta;
+import com.jame.dev.gymApp.features.payments.domain.model.PaymentStatus;
+import com.jame.dev.gymApp.features.payments.infrastructure.persistence.PaymentEntity;
+import com.jame.dev.gymApp.features.payments.infrastructure.persistence.PaymentJpaRepository;
 import com.jame.dev.gymApp.features.subscription.domain.model.*;
 import com.jame.dev.gymApp.features.subscription.infrastructure.persistence.MembershipRepository;
-import com.jame.dev.gymApp.features.subscription.infrastructure.persistence.PaymentRepository;
 import com.jame.dev.gymApp.features.subscription.infrastructure.persistence.SubscriptionRepository;
 import com.jame.dev.gymApp.features.user.api.request.UserRequest;
 import com.jame.dev.gymApp.features.user.application.contract.UserFactory;
@@ -76,7 +80,6 @@ public class InitConfig {
    public CommandLineRunner runnerInitUsersAndCustomers(
       final UserRepository userRepository,
       final UserFactory userFactory,
-      final CustomerRepository customerRepository,
       final TokenGeneratorService tokenService,
       final VerificationService verificationService) {
       return args -> {
@@ -134,7 +137,7 @@ public class InitConfig {
       final VerificationService verificationService,
       final CustomerRepository customerRepository,
       final SubscriptionRepository subscriptionRepository,
-      final PaymentRepository paymentRepository
+      final PaymentJpaRepository paymentRepository
    ) {
       return args -> {
          log.info("Runner CreationOfUsersCustomersAndSubscriptions start execution.");

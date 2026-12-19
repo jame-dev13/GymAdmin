@@ -14,7 +14,7 @@ import com.jame.dev.gymApp.features.subscription.application.dto.PeriodResponse;
 import com.jame.dev.gymApp.features.subscription.application.usecases.mutation.*;
 import com.jame.dev.gymApp.features.subscription.application.usecases.query.GetByIdSubscriptionUseCase;
 import com.jame.dev.gymApp.features.subscription.application.usecases.query.GetPageSubscriptionUseCase;
-import com.jame.dev.gymApp.features.subscription.domain.event.CompletedCheckoutEvent;
+import com.jame.dev.gymApp.features.payments.domain.event.CompletedCheckoutEvent;
 import com.jame.dev.gymApp.features.subscription.domain.exception.PricingNotFoundException;
 import com.jame.dev.gymApp.features.subscription.domain.exception.RenewSubscriptionException;
 import com.jame.dev.gymApp.features.subscription.domain.exception.SubscriptionNotFoundException;

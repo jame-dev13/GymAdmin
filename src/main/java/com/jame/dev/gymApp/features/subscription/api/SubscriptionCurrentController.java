@@ -1,14 +1,14 @@
 package com.jame.dev.gymApp.features.subscription.api;
 
 import com.jame.dev.gymApp.features.auth.domain.model.AuthPrincipal;
-import com.jame.dev.gymApp.features.subscription.api.request.PaymentRequest;
+import com.jame.dev.gymApp.features.payments.application.command.PaymentCommand;
+import com.jame.dev.gymApp.features.payments.application.contract.PaymentCheckoutService;
+import com.jame.dev.gymApp.features.payments.application.usecase.mutation.CreatePaymentUC;
 import com.jame.dev.gymApp.features.subscription.api.request.SubscriptionCurrentRequest;
 import com.jame.dev.gymApp.features.subscription.api.response.SubscriptionCheckoutResponse;
 import com.jame.dev.gymApp.features.subscription.api.response.SubscriptionExistsResponse;
 import com.jame.dev.gymApp.features.subscription.api.response.SubscriptionResponse;
 import com.jame.dev.gymApp.features.subscription.api.response.SubscriptionSessionResponse;
-import com.jame.dev.gymApp.features.subscription.application.contract.StripeCheckoutService;
-import com.jame.dev.gymApp.features.subscription.application.usecases.mutation.CreatePaymentUseCase;
 import com.jame.dev.gymApp.features.subscription.application.usecases.mutation.current.CreateCurrentSubscriptionUseCase;
 import com.jame.dev.gymApp.features.subscription.application.usecases.mutation.current.DeleteCurrentSubscriptionUseCase;
 import com.jame.dev.gymApp.features.subscription.application.usecases.mutation.current.FinalizeCurrentSubscriptionUseCase;
@@ -42,8 +42,8 @@ public class SubscriptionCurrentController {
    private final RenewCurrentSubscriptionUseCase subscriptionRenew;
    private final FinalizeCurrentSubscriptionUseCase subscriptionFinalize;
    private final DeleteCurrentSubscriptionUseCase subscriptionDelete;
-   private final StripeCheckoutService stripeCheckoutService;
-   private final CreatePaymentUseCase createPaymentUseCase;
+   private final PaymentCheckoutService checkoutService;
+   private final CreatePaymentUC createPaymentUseCase;
    private final ExistSubscriptionByCustomerIdUseCase existSubscriptionByCustomerIdUseCase;
 
    @GetMapping
@@ -58,11 +58,11 @@ public class SubscriptionCurrentController {
       @NotNullObject final SubscriptionCurrentRequest request,
       final @AuthenticationPrincipal AuthPrincipal principal) {
       final SubscriptionCheckoutResponse checkoutResponse = AsyncResolver.getResult(
-         () -> stripeCheckoutService.createCheckoutSessionFrom(principal, request), 20);
+         () -> checkoutService.createCheckoutSessionFrom(principal, request), 20);
 
       final SubscriptionResponse subscription = subscriptionCreate.create(principal, request);
 
-      final PaymentRequest paymentRequest = PaymentRequest.builder()
+      final PaymentCommand paymentCmd = PaymentCommand.builder()
          .sessionId(checkoutResponse.sessionId())
          .intentId(checkoutResponse.paymentIndent())
          .subscriptionSessionId(checkoutResponse.paymentSubscription())
@@ -70,7 +70,7 @@ public class SubscriptionCurrentController {
          .subscriptionId(subscription.id())
          .build();
 
-      createPaymentUseCase.create(paymentRequest);
+      createPaymentUseCase.create(paymentCmd);
 
       final URI location = ServletUriComponentsBuilder
          .fromCurrentRequest()
@@ -90,11 +90,11 @@ public class SubscriptionCurrentController {
       @NotNullObject final SubscriptionCurrentRequest request) {
 
       final SubscriptionCheckoutResponse checkoutResponse = AsyncResolver.getResult(
-         () -> stripeCheckoutService.createCheckoutSessionFrom(principal, request), 20);
+         () -> checkoutService.createCheckoutSessionFrom(principal, request), 20);
 
       final SubscriptionResponse subscription = subscriptionRenew.renew(principal, request);
 
-      final PaymentRequest paymentRequest = PaymentRequest.builder()
+      final PaymentCommand paymentCmd = PaymentCommand.builder()
          .sessionId(checkoutResponse.sessionId())
          .intentId(checkoutResponse.paymentIndent())
          .subscriptionSessionId(checkoutResponse.paymentSubscription())
@@ -102,7 +102,7 @@ public class SubscriptionCurrentController {
          .subscriptionId(subscription.id())
          .build();
 
-      createPaymentUseCase.create(paymentRequest);
+      createPaymentUseCase.create(paymentCmd);
 
       return ResponseEntity.ok(new SubscriptionSessionResponse(checkoutResponse, subscription));
    }

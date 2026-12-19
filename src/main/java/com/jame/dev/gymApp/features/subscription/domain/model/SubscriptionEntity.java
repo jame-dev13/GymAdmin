@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.jame.dev.gymApp.domain.model.BaseEntity;
 import com.jame.dev.gymApp.features.customer.domain.model.CustomerEntity;
 import com.jame.dev.gymApp.features.notification.domain.model.SubscriberNotificationEntity;
+import com.jame.dev.gymApp.features.payments.infrastructure.persistence.PaymentEntity;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.DynamicUpdate;

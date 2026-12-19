@@ -2,7 +2,6 @@ package com.jame.dev.gymApp.domain.model;
 
 
 import jakarta.persistence.*;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.SQLRestriction;
@@ -22,7 +21,6 @@ public abstract class BaseEntity {
    @Id
    @GeneratedValue(strategy = GenerationType.IDENTITY)
    @Column(name = "id", nullable = false)
-   @Setter(AccessLevel.NONE)
    protected Long id;
 
    @Column(name = "created_at", updatable = false, nullable = false)

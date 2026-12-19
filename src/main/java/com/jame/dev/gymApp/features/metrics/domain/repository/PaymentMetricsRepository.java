@@ -4,7 +4,7 @@ import com.jame.dev.gymApp.features.metrics.api.response.AnnualResumeResponse;
 import com.jame.dev.gymApp.features.metrics.api.response.TotalInvestment;
 import com.jame.dev.gymApp.features.metrics.domain.model.MonthTotal;
 import com.jame.dev.gymApp.features.metrics.infrastructure.query.MetricsRepository;
-import com.jame.dev.gymApp.features.subscription.domain.model.PaymentEntity;
+import com.jame.dev.gymApp.features.payments.infrastructure.persistence.PaymentEntity;
 import org.springframework.data.jpa.repository.NativeQuery;
 import org.springframework.data.repository.query.Param;
 

@@ -7,8 +7,8 @@ import com.jame.dev.gymApp.features.audit.domain.model.AuditLogAction;
 import com.jame.dev.gymApp.features.audit.infrastructure.audit_strategy.AuditAfterResolver;
 import com.jame.dev.gymApp.features.audit.infrastructure.spel_evaluator.AuditLogExpressionEvaluator;
 import com.jame.dev.gymApp.features.subscription.api.response.SubscriptionResponse;
-import com.jame.dev.gymApp.features.subscription.application.dto.CompletedCheckoutResult;
-import com.jame.dev.gymApp.features.subscription.domain.model.PaymentStatus;
+import com.jame.dev.gymApp.features.payments.application.type.CompletedCheckoutResult;
+import com.jame.dev.gymApp.features.payments.domain.model.PaymentStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
