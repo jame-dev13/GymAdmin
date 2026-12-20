@@ -42,7 +42,7 @@
 
     <!-- Testing -->
     <maven.surefire.version>3.6.1</maven.surefire.version>
-    <maven.failsafe.version>3.6.1</maven.failsafe.version>
+    <maven.failsafe.version>3.7.0</maven.failsafe.version>
     <jacoco.version>0.8.16</jacoco.version>
 
     <!-- Code quality -->
