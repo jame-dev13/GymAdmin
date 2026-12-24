@@ -23,7 +23,7 @@ public interface AuditLogCrudEntityResolver {
             .before(Map.of("active", false))
             .after(Map.of(
                "active", true,
-               "entityId", ctx.getEntityId(),
+               "entityId", String.valueOf(ctx.getEntityId()),
                "entityType", annotation.entityType()))
             .build();
          case DELETE -> AuditLogCrudPayload.builder()
@@ -33,7 +33,7 @@ public interface AuditLogCrudEntityResolver {
          case HARD_DELETE -> AuditLogCrudPayload.builder()
             .before(Map.of(
                "entityType", annotation.entityType(),
-               "entityId", ctx.getEntityId()))
+               "entityId", String.valueOf(ctx.getEntityId())))
             .after(Map.of("status", "Permanently deleted."))
             .build();
          default -> throw new IllegalArgumentException("Cannot handling the action: " + annotation.action());

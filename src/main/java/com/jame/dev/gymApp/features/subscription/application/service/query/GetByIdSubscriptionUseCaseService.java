@@ -13,6 +13,8 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -23,7 +25,7 @@ public class GetByIdSubscriptionUseCaseService implements GetByIdSubscriptionUse
 
     @Override
     @Cacheable(value = CacheValues.SUBSCRIPTION, key = "#id")
-    public SubscriptionResponse getById(long id) {
+    public SubscriptionResponse getById(UUID id) {
         return subscriptionQueryRepository.findById(id)
             .map(subscriptionFactory::createFromEntity)
             .orElseThrow(() -> new SubscriptionNotFoundException("Subscription Not found."));

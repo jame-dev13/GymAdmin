@@ -11,6 +11,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 @CheckLockProcess
@@ -25,7 +27,7 @@ public class SoftDeleteUserByIdUseCaseService implements SoftDeleteUserByIdUseCa
       entityType = AuditLogEntityType.USER,
       entityId = "#id"
    )
-   public void softDeleteById(long id) {
+   public void softDeleteById(UUID id) {
       userMutationRepository.deleteById(id);
    }
 }

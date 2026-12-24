@@ -8,12 +8,14 @@ import org.springframework.stereotype.Component;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 
+import java.util.UUID;
+
 @Component("commentCurrentPageKeyGenerator")
 public class CommentCurrentPageKeyGenerator implements KeyGenerator {
 
    @Override
    public Object generate(final Object target, final Method method, final Object... params) {
-      final Long authorId = Arrays.stream(params)
+      final UUID authorId = Arrays.stream(params)
          .filter(AuthPrincipal.class::isInstance)
          .map(AuthPrincipal.class::cast)
          .findFirst()

@@ -65,7 +65,7 @@ public class JwtUtils {
             .signWith(signWith())
             .issuedAt(Date.from(Instant.now(clock)))
             .id(UUID.randomUUID().toString())
-            .claim("userId", jwtArgument.userId())
+            .claim("userId", jwtArgument.userId().toString())
             .subject(jwtArgument.subject())
             .expiration(Date
                .from(Instant

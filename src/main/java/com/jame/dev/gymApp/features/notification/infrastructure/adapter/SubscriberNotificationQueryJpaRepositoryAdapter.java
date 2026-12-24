@@ -20,12 +20,12 @@ public class SubscriberNotificationQueryJpaRepositoryAdapter implements Subscrib
    }
 
    @Override
-   public Optional<SubscriberNotificationEntity> findBySubscriptionId(long subscriptionId) {
+   public Optional<SubscriberNotificationEntity> findBySubscriptionId(UUID subscriptionId) {
       return subscriberNotificationRepository.findBySubscriptionId(subscriptionId);
    }
 
    @Override
-   public Optional<SubscriberNotificationEntity> findBySubscriberId(long subscriberId) {
+   public Optional<SubscriberNotificationEntity> findBySubscriberId(UUID subscriberId) {
       return subscriberNotificationRepository.findBySubscriptionId(subscriberId);
    }
 }

@@ -10,6 +10,8 @@ import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 
+import java.util.UUID;
+
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -22,10 +24,10 @@ public class ExtractAuditLogActorHelper {
          return context.getAuditLogActor();
       try {
          final AuthPrincipal principal = identityExtractorService.getContextPrincipal();
-         return new AuditLogActor(principal.id(), principal.username());
+         return new AuditLogActor(principal.id().toString(), principal.username());
       } catch (final Exception ex) {
          log.error("Exception extracting audit actor.", ex);
-         return new AuditLogActor(-1L, "ANONYMOUS");
+         return new AuditLogActor("NONE", "ANONYMOUS");
       }
    }
 }

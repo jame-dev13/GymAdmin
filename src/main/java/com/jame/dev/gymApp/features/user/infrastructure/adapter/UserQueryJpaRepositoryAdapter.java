@@ -12,6 +12,8 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
+import java.util.UUID;
+
 @Repository
 @RequiredArgsConstructor
 public class UserQueryJpaRepositoryAdapter implements UserQueryRepository {
@@ -28,7 +30,7 @@ public class UserQueryJpaRepositoryAdapter implements UserQueryRepository {
    }
 
    @Override
-   public Optional<UserEntity> findById(long id) {
+   public Optional<UserEntity> findById(UUID id) {
       return userRepository.findById(id);
    }
 
@@ -38,7 +40,7 @@ public class UserQueryJpaRepositoryAdapter implements UserQueryRepository {
    }
 
    @Override
-   public Optional<UserEntity> findDeactivatedById(long id) {
+   public Optional<UserEntity> findDeactivatedById(UUID id) {
       return userRepository.findDeactivatedById(id);
    }
 }

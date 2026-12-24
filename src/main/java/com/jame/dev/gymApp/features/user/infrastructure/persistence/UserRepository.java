@@ -12,8 +12,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.Optional;
+import java.util.UUID;
 
-public interface UserRepository extends CustomJpaRepository<UserEntity, Long> {
+public interface UserRepository extends CustomJpaRepository<UserEntity, UUID> {
 
    @Query(nativeQuery = true,
       value = """
@@ -59,7 +60,7 @@ public interface UserRepository extends CustomJpaRepository<UserEntity, Long> {
       WHERE u.id = :id AND
       u.active = false
       """)
-   Optional<UserEntity> findDeactivatedById(@Param("id") long id);
+   Optional<UserEntity> findDeactivatedById(@Param("id") UUID id);
 
    @Modifying(clearAutomatically = true, flushAutomatically = true)
    @NativeQuery(value = """
@@ -67,7 +68,7 @@ public interface UserRepository extends CustomJpaRepository<UserEntity, Long> {
       WHERE u.id = :id AND
       u.active = false
       """)
-   void hardDelete(@Param("id") long id);
+   void hardDelete(@Param("id") UUID id);
 
    boolean existsByEmail(final String email);
 
@@ -79,7 +80,7 @@ public interface UserRepository extends CustomJpaRepository<UserEntity, Long> {
    @NativeQuery("""
       SELECT EXISTS(SELECT 1 FROM users u WHERE u.id = :id AND u.active = false)
       """)
-   boolean existsByIdAndActiveFalse(@Param("id") final long id);
+   boolean existsByIdAndActiveFalse(@Param("id") final UUID id);
 
-   boolean existsByIdAndEmail(final Long id, final String email);
+   boolean existsByIdAndEmail(final UUID id, final String email);
 }

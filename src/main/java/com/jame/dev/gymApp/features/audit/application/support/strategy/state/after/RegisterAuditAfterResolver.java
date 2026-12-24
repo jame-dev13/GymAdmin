@@ -13,6 +13,8 @@ import com.jame.dev.gymApp.features.user.domain.repository.UserQueryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.UUID;
+
 @Component
 @RequiredArgsConstructor
 public class RegisterAuditAfterResolver implements AuditAfterResolver {
@@ -26,11 +28,11 @@ public class RegisterAuditAfterResolver implements AuditAfterResolver {
    @Override
    public void resolve(AuditExecutionContext context) {
       final String email = ((RegisterRequest) context.getInput()).email();
-      final Long id = queryRepository.findByEmail(email)
+      final var id = queryRepository.findByEmail(email)
          .map(UserEntity::getId)
          .orElseThrow(() -> new NotFoundException("User not found for: " + email));
       context.setEntityId(id);
       context.setResultValue(new AuditAuthenticationResultValue(id, email, AuditAuthOperation.REGISTER.getOp()));
-      context.setAuditLogActor(new AuditLogActor(id, email));
+      context.setAuditLogActor(new AuditLogActor(id.toString(), email));
    }
 }

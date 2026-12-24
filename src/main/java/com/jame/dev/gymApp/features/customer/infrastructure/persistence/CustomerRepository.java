@@ -10,7 +10,9 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.Optional;
 
-public interface CustomerRepository extends CustomJpaRepository<CustomerEntity, Long> {
+import java.util.UUID;
+
+public interface CustomerRepository extends CustomJpaRepository<CustomerEntity, UUID> {
    Optional<CustomerEntity> findByUser_Email(final String email);
 
    @NativeQuery("""
@@ -21,20 +23,20 @@ public interface CustomerRepository extends CustomJpaRepository<CustomerEntity, 
       """)
    Optional<CustomerEntity> findDeactivatedByUserEmail(@Param("email") final String email);
 
-   boolean existsByIdAndUser_Email(long id, String email);
+   boolean existsByIdAndUser_Email(UUID id, String email);
 
    @Query(nativeQuery = true, value = """
       SELECT EXISTS(
                SELECT 1 FROM customers c
                WHERE c.id = :id)
       """)
-   boolean existsDeactivatedById(@Param("id") final long id);
+   boolean existsDeactivatedById(@Param("id") final UUID id);
 
    @Modifying(clearAutomatically = true, flushAutomatically = true)
    @NativeQuery(value = """
       UPDATE customers SET active = true WHERE id = :id
       """)
-   void activateById(@Param("id") long id);
+   void activateById(@Param("id") UUID id);
 
    @Modifying(clearAutomatically = true, flushAutomatically = true)
    @NativeQuery("""
@@ -53,14 +55,14 @@ public interface CustomerRepository extends CustomJpaRepository<CustomerEntity, 
                  WHERE c.id = :id AND c.active = false
                )
          """)
-   boolean existsByIdAndActiveFalse(@Param("id") final long id);
+   boolean existsByIdAndActiveFalse(@Param("id") final UUID id);
 
    @NativeQuery("""
       SELECT c.* FROM customers c
       WHERE c.id = :id AND
       c.active = false
       """)
-   Optional<CustomerEntity> findDeactivatedById(@Param("id") long id);
+   Optional<CustomerEntity> findDeactivatedById(@Param("id") UUID id);
 
    @Modifying(clearAutomatically = true, flushAutomatically = true)
    @NativeQuery(value = """
@@ -68,14 +70,14 @@ public interface CustomerRepository extends CustomJpaRepository<CustomerEntity, 
       WHERE c.id = :id AND
       c.active = false
       """)
-   void hardDeleteById(@Param("id") long id);
+   void hardDeleteById(@Param("id") UUID id);
 
    @Query("""
           SELECT c.id
           FROM CustomerEntity c
           WHERE c.user.email = :email
       """)
-   Optional<Long> findIdByUserEmail(@Param("email") String email);
+   Optional<UUID> findIdByUserEmail(@Param("email") String email);
 
    boolean existsByUser_Email(final String userEmail);
 }

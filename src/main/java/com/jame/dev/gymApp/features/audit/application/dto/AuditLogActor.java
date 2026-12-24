@@ -5,7 +5,7 @@ import lombok.Builder;
 
 @Builder
 public record AuditLogActor(
-   @JsonProperty("userId") Long userId,
+   @JsonProperty("userId") String userId,
    @JsonProperty("username") String username
 ) {
 }

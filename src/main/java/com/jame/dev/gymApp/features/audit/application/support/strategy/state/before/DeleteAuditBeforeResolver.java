@@ -4,11 +4,13 @@ import com.jame.dev.gymApp.features.audit.application.model.AuditExecutionContex
 import com.jame.dev.gymApp.features.audit.application.support.resolver.AuditCurrentEntityIdBeforeResolver;
 import com.jame.dev.gymApp.features.audit.domain.model.AuditLogAction;
 import com.jame.dev.gymApp.features.audit.infrastructure.audit_strategy.AuditBeforeResolver;
-import com.jame.dev.gymApp.features.audit.infrastructure.parser.LongParser;
+import com.jame.dev.gymApp.features.audit.infrastructure.parser.UuidParser;
 import com.jame.dev.gymApp.features.audit.infrastructure.spel_evaluator.AuditLogExpressionEvaluator;
 import com.jame.dev.gymApp.features.auth.domain.model.AuthPrincipal;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+
+import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
@@ -16,7 +18,7 @@ public class DeleteAuditBeforeResolver implements AuditBeforeResolver {
 
    private final AuditLogExpressionEvaluator evaluator;
    private final AuditCurrentEntityIdBeforeResolver entityIdBeforeResolver;
-   private final LongParser longParser;
+   private final UuidParser uuidParser;
 
    @Override
    public AuditLogAction action() {
@@ -26,10 +28,10 @@ public class DeleteAuditBeforeResolver implements AuditBeforeResolver {
    @Override
    public void resolve(AuditExecutionContext context) {
       final Object input = evaluator.evaluateAsObject(context.getAnnotation().input(), context.getParamNames(), context.getArgs());
-      final Long entityId = switch (input) {
+      final UUID entityId = switch (input) {
          case AuthPrincipal principal ->
             entityIdBeforeResolver.getEntityIdByCurrentAuthentication(principal, context.getAnnotation().entityType());
-         case null -> longParser.parseString(
+         case null -> uuidParser.parseString(
             evaluator.evaluate(context.getAnnotation().entityId(), context.getParamNames(), context.getArgs())
          );
          default -> throw new IllegalStateException("Unexpected value: " + input);

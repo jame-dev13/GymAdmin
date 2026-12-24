@@ -16,6 +16,8 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 
+import java.util.UUID;
+
 @RestController
 @RequestMapping("/app/v2/administration/customers")
 @PreAuthorize("hasRole('ADMIN')")
@@ -47,7 +49,7 @@ public class CustomerAdministrationControllerV2 {
    @PutMapping("/{id}")
    public ResponseEntity<CustomerResponse> updateCustomer(
       @PathVariable("id")
-      @NotNull(message = "resource id is required.") Long id,
+      @NotNull(message = "resource id is required.") UUID id,
       @RequestBody
       @Valid
       @NotNull(message = "Payload is required")

@@ -1,6 +1,8 @@
 package com.jame.dev.gymApp.features.audit.application.model;
 
+import java.util.UUID;
+
 public record RegisterResult(
-   long userId, String username
+   UUID userId, String username
 ) {
 }

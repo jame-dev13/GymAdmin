@@ -12,7 +12,6 @@ import com.jame.dev.gymApp.features.subscription.application.usecases.mutation.*
 import com.jame.dev.gymApp.features.subscription.application.usecases.query.GetByIdSubscriptionUseCase;
 import com.jame.dev.gymApp.features.subscription.application.usecases.query.GetPageSubscriptionUseCase;
 import com.jame.dev.gymApp.features.subscription.application.usecases.query.GetSubsAboutToEndPageUseCase;
-import com.jame.dev.gymApp.infrastructure.annotation.Minimum;
 import com.jame.dev.gymApp.infrastructure.annotation.NotNullObject;
 import com.jame.dev.gymApp.infrastructure.page.mapper.PageResponseMapper;
 import jakarta.validation.Valid;
@@ -74,7 +73,7 @@ public class SubscriptionAdministrationController {
 
    @GetMapping("/{id}")
    public ResponseEntity<SubscriptionResponse> getById(
-      @PathVariable("id") @Minimum final long id) {
+      @PathVariable("id") final UUID id) {
       final SubscriptionResponse response = subscriptionGetById.getById(id);
       return ResponseEntity.ok(response);
    }
@@ -115,7 +114,7 @@ public class SubscriptionAdministrationController {
    @PutMapping("/{id}")
    public ResponseEntity<SubscriptionResponse> update(
       @PathVariable("id")
-      @Minimum final long id,
+      final UUID id,
       @RequestBody
       @Valid
       @NotNullObject final SubscriptionRequest subscriptionRequest) {
@@ -126,7 +125,7 @@ public class SubscriptionAdministrationController {
    @PutMapping("/{id}/renew")
    public ResponseEntity<SubscriptionResponse> renew(
       @PathVariable("id")
-      @Minimum final long id,
+      final UUID id,
       @RequestBody
       @Valid
       @NotNullObject final SubscriptionRequest subscriptionRequest) {
@@ -137,7 +136,7 @@ public class SubscriptionAdministrationController {
    @PatchMapping("/{id}")
    public ResponseEntity<SubscriptionResponse> finalize(
       @PathVariable("id")
-      @Minimum final long id) {
+      final UUID id) {
       final SubscriptionResponse response = subscriptionFinalize.finalize(id);
       return ResponseEntity.ok(response);
    }
@@ -145,7 +144,7 @@ public class SubscriptionAdministrationController {
    @DeleteMapping("/{id}")
    public ResponseEntity<Void> delete(
       @PathVariable("id")
-      @Minimum final long id) {
+      final UUID id) {
       subscriptionSoftDelete.softDeleteById(id);
       return ResponseEntity.noContent().build();
    }

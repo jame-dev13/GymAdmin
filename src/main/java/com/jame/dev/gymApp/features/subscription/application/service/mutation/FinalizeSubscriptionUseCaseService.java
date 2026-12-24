@@ -25,6 +25,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
+import java.util.UUID;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -44,7 +46,7 @@ public class FinalizeSubscriptionUseCaseService implements FinalizeSubscriptionU
       entityId = "#id",
       result = "#result"
    )
-   public SubscriptionResponse finalize(long id) {
+   public SubscriptionResponse finalize(UUID id) {
       final Instant updatedAt = Instant.now();
       final SubscriptionEntity subscription = subscriptionQueryRepository.findById(id)
          .orElseThrow(() -> new SubscriptionNotFoundException("Subscription Not Found."));

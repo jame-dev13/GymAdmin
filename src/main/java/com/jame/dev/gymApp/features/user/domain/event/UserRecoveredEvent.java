@@ -1,4 +1,6 @@
 package com.jame.dev.gymApp.features.user.domain.event;
 
-public record UserRecoveredEvent(long userId) {
+import java.util.UUID;
+
+public record UserRecoveredEvent(UUID userId) {
 }

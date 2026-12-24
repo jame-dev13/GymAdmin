@@ -5,11 +5,13 @@ import com.jame.dev.gymApp.features.audit.application.support.resolver.AuditCurr
 import com.jame.dev.gymApp.features.audit.application.support.resolver.AuditIdQueryBeforeResolver;
 import com.jame.dev.gymApp.features.audit.domain.model.AuditLogAction;
 import com.jame.dev.gymApp.features.audit.infrastructure.audit_strategy.AuditBeforeResolver;
-import com.jame.dev.gymApp.features.audit.infrastructure.parser.LongParser;
+import com.jame.dev.gymApp.features.audit.infrastructure.parser.UuidParser;
 import com.jame.dev.gymApp.features.audit.infrastructure.spel_evaluator.AuditLogExpressionEvaluator;
 import com.jame.dev.gymApp.features.auth.domain.model.AuthPrincipal;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+
+import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
@@ -17,7 +19,7 @@ public class UpdateAuditBeforeResolver implements AuditBeforeResolver {
    private final AuditLogExpressionEvaluator evaluator;
    private final AuditCurrentEntityIdBeforeResolver entityIdBeforeResolver;
    private final AuditIdQueryBeforeResolver auditIdQueryBeforeResolver;
-   private final LongParser longParser;
+   private final UuidParser uuidParser;
 
    @Override
    public AuditLogAction action() {
@@ -29,9 +31,9 @@ public class UpdateAuditBeforeResolver implements AuditBeforeResolver {
       final var annotation = context.getAnnotation();
       final Object input = evaluator.evaluateAsObject(annotation.input(), context.getParamNames(), context.getArgs());
 
-      final Long entityId = input instanceof AuthPrincipal principal ?
+      final UUID entityId = input instanceof AuthPrincipal principal ?
          entityIdBeforeResolver.getEntityIdByCurrentAuthentication(principal, annotation.entityType()) :
-         longParser.parseString(
+         uuidParser.parseString(
             evaluator.evaluate(annotation.entityId(), context.getParamNames(), context.getArgs())
          );
 

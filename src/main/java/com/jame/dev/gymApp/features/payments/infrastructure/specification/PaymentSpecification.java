@@ -14,6 +14,8 @@ import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Set;
 
+import java.util.UUID;
+
 public final class PaymentSpecification {
    private PaymentSpecification() {}
 
@@ -46,10 +48,10 @@ public final class PaymentSpecification {
       };
    }
 
-   public static Specification<PaymentEntity> belongsToCustomer(final long customerId) {
+   public static Specification<PaymentEntity> belongsToCustomer(final UUID customerId) {
       return (root, query, cb) -> {
          final Join<PaymentEntity, CustomerEntity> customerJoin = root.join("customer", JoinType.LEFT);
-         return cb.equal(customerJoin.get("id").as(Long.class), customerId);
+         return cb.equal(customerJoin.get("id").as(UUID.class), customerId);
       };
    }
 }

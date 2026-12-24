@@ -23,7 +23,7 @@ public class PaymentQueryJpaRepositoryAdapter implements PaymentQueryRepository 
    private final PaymentJpaMapper paymentJpaMapper;
 
    @Override
-   public Page<Payment> findPaymentPage(long customerId, String search, Pageable pageable) {
+   public Page<Payment> findPaymentPage(UUID customerId, String search, Pageable pageable) {
       final var specification = PaymentSpecification.belongsToCustomer(customerId).and(PaymentSpecification.hasSearchIn(search));
       return paymentJpaRepository.findAll(specification, pageable)
          .map(paymentJpaMapper::toDomain);
@@ -35,7 +35,7 @@ public class PaymentQueryJpaRepositoryAdapter implements PaymentQueryRepository 
    }
 
    @Override
-   public Optional<Payment> findByCustomerIdAndStatus(Long customerId, PaymentStatus paymentStatus) {
+   public Optional<Payment> findByCustomerIdAndStatus(UUID customerId, PaymentStatus paymentStatus) {
       return paymentJpaRepository.findByCustomerIdAndStatus(customerId, paymentStatus).map(paymentJpaMapper::toDomain);
    }
 
@@ -50,7 +50,7 @@ public class PaymentQueryJpaRepositoryAdapter implements PaymentQueryRepository 
    }
 
    @Override
-   public Optional<Payment> findLastPaymentByCustomerId(long customerId) {
+   public Optional<Payment> findLastPaymentByCustomerId(UUID customerId) {
       return paymentJpaRepository.findFirstByCustomer_IdOrderByCreatedAtDesc(customerId).map(paymentJpaMapper::toDomain);
    }
 }

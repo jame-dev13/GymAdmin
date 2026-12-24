@@ -17,7 +17,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-public interface SubscriptionRepository extends CustomJpaRepository<SubscriptionEntity, Long> {
+import java.util.UUID;
+
+public interface SubscriptionRepository extends CustomJpaRepository<SubscriptionEntity, UUID> {
    @Query("""
       SELECT s FROM SubscriptionEntity s
       JOIN FETCH s.customer c
@@ -28,18 +30,18 @@ public interface SubscriptionRepository extends CustomJpaRepository<Subscription
 
    Page<SubscriptionEntity> findAllByCustomer_User_Email(String email, Pageable pageable);
 
-   boolean existsByIdAndCustomer_User_Email(long id, String email);
+   boolean existsByIdAndCustomer_User_Email(UUID id, String email);
 
    boolean existsByCustomer(final CustomerEntity customer);
 
-   boolean existsByCustomer_Id(final long customerId);
+   boolean existsByCustomer_Id(final UUID customerId);
 
    @NativeQuery("""
       SELECT * FROM subscriptions s
       WHERE s.id = :id AND
       s.active = false
       """)
-   Optional<SubscriptionEntity> findDeactivatedById(@Param("id") long id);
+   Optional<SubscriptionEntity> findDeactivatedById(@Param("id") UUID id);
 
    void deleteByCustomer_User_Email(final String email);
 
@@ -48,7 +50,7 @@ public interface SubscriptionRepository extends CustomJpaRepository<Subscription
       FROM SubscriptionEntity s
       WHERE s.customer.user.email = :email
       """)
-   Optional<Long> findIdByCustomerUserEmail(@Param("email") final String email);
+   Optional<UUID> findIdByCustomerUserEmail(@Param("email") final String email);
 
    boolean existsByCustomer_User_Email(final String customerEmail);
 
@@ -64,7 +66,7 @@ public interface SubscriptionRepository extends CustomJpaRepository<Subscription
       JOIN c.user u
       WHERE s.id = :subscriptionId
       """)
-   Optional<SubscriptionActor> findSubscriptionActorById(@Param("subscriptionId") final Long subscriptionId);
+   Optional<SubscriptionActor> findSubscriptionActorById(@Param("subscriptionId") final UUID subscriptionId);
 
    @Query("""
           SELECT new com.jame.dev.gymApp.features.subscription.domain.model.SubscriptionEndingNotification(
@@ -85,5 +87,5 @@ public interface SubscriptionRepository extends CustomJpaRepository<Subscription
       """)
    List<SubscriptionEndingNotification> findSubscriptionEndings();
 
-   boolean existsByCustomer_IdAndStatusIn(final Long customerId, final Set<SubscriptionStatus> statuses);
+   boolean existsByCustomer_IdAndStatusIn(final UUID customerId, final Set<SubscriptionStatus> statuses);
 }

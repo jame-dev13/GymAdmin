@@ -9,8 +9,8 @@ public interface SubscriberNotificationQueryRepository {
 
    Optional<SubscriberNotificationEntity> findById(final UUID uuid);
 
-   Optional<SubscriberNotificationEntity> findBySubscriptionId(final long subscriptionId);
+   Optional<SubscriberNotificationEntity> findBySubscriptionId(final UUID subscriptionId);
 
-   Optional<SubscriberNotificationEntity> findBySubscriberId(final long subscriberId);
+   Optional<SubscriberNotificationEntity> findBySubscriberId(final UUID subscriberId);
 
 }

@@ -19,9 +19,9 @@ public interface CommentRepository
    CommentAuthorSpecification,
    CommentPublicSpecification {
 
-   Optional<CommentDocument> findByIdAndAuthorId(final UUID commentId, final Long authorId);
+   Optional<CommentDocument> findByIdAndAuthorId(final UUID commentId, final UUID authorId);
 
-   boolean existsByIdAndAuthorId(final UUID commentId, final Long authorId);
+   boolean existsByIdAndAuthorId(final UUID commentId, final UUID authorId);
 
    @Aggregation(pipeline = {
       "{ $match: { id: ?0, authorId: ?1 } }",
@@ -40,7 +40,7 @@ public interface CommentRepository
             }
          }
          """})
-   Document findRepliesFor(UUID commentId, Long authorId, long offset, long limit);
+   Document findRepliesFor(UUID commentId, UUID authorId, long offset, long limit);
 
    @Aggregation(pipeline = {
       "{ $match: { id: ?0 } }",

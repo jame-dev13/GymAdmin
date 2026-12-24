@@ -8,6 +8,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 @CheckLockProcess
@@ -17,7 +19,7 @@ public class HardDeleteCustomerByIdUseCaseService implements HardDeleteCustomerB
    @Override
    @Transactional
    @EvictOnDropCustomers
-   public void hardDeleteById(long id) {
+   public void hardDeleteById(UUID id) {
       customerMutationRepository.hardDeleteById(id);
    }
 }

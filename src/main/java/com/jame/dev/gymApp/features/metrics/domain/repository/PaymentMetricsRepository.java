@@ -10,7 +10,9 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
-public interface PaymentMetricsRepository extends MetricsRepository<PaymentEntity, Long> {
+import java.util.UUID;
+
+public interface PaymentMetricsRepository extends MetricsRepository<PaymentEntity, UUID> {
 
    @NativeQuery("""
       SELECT
@@ -18,7 +20,7 @@ public interface PaymentMetricsRepository extends MetricsRepository<PaymentEntit
       FROM payments p
       WHERE p.customer_id = :customerId
       """)
-   TotalInvestment calculateTotalAmountExpended(@Param("customerId") long customerId);
+   TotalInvestment calculateTotalAmountExpended(@Param("customerId") UUID customerId);
 
    @NativeQuery("""
       SELECT

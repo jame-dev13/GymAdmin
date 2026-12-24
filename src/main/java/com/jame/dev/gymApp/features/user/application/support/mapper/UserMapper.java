@@ -14,6 +14,7 @@ import org.mapstruct.Mapping;
 
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 
 @Mapper(componentModel = "spring",
    uses = {RoleMapper.class},
@@ -32,7 +33,7 @@ public interface UserMapper extends BaseMapper<UserEntity, UserResponse> {
          .isPresent();
    }
 
-   default @Nullable Long mapCustomerId(UserEntity user) {
+   default @Nullable UUID mapCustomerId(UserEntity user) {
       return Optional.ofNullable(user)
          .map(UserEntity::getCustomerEntity)
          .map(CustomerEntity::getId)

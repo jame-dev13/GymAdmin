@@ -22,6 +22,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 @CheckLockProcess
@@ -42,7 +44,7 @@ public class UpdateCustomerUseCaseService implements UpdateCustomerUseCase {
       input = "#request",
       result = "#result"
    )
-   public CustomerResponse update(long id, CustomerRequest request) {
+   public CustomerResponse update(UUID id, CustomerRequest request) {
       if (!customerValidationRepository.existsByIdAndUserEmail(id, request.email()))
          throw new UnrelatedDataAccessException("Trying to edit data for unrelated customer : " + request.email());
 
@@ -64,7 +66,7 @@ public class UpdateCustomerUseCaseService implements UpdateCustomerUseCase {
       input = "#request",
       result = "#result"
    )
-   public CustomerResponse update(long id, CustomerUpdateRequest request) {
+   public CustomerResponse update(UUID id, CustomerUpdateRequest request) {
       final var customerEntity = customerQueryRepository.findById(id)
          .orElseThrow(CustomerNotFoundException::new);
       customerEntity.setPhoneContact(request.phoneContact());

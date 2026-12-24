@@ -13,6 +13,8 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -23,7 +25,7 @@ public class GetByIdCustomerUseCaseService implements GetByIdCustomerUseCase {
 
     @Override
     @Cacheable(value = CacheValues.CUSTOMER, key = "#id")
-    public CustomerResponse getById(long id) {
+    public CustomerResponse getById(UUID id) {
         return customerQueryRepository.findById(id)
             .map(customerFactory::createFromEntity)
             .orElseThrow(() -> new CustomerNotFoundException("Customer Not found."));

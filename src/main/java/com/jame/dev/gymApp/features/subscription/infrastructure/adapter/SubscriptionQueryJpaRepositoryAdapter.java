@@ -14,6 +14,8 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
+import java.util.UUID;
+
 @Repository
 @RequiredArgsConstructor
 public class SubscriptionQueryJpaRepositoryAdapter implements SubscriptionQueryRepository {
@@ -30,7 +32,7 @@ public class SubscriptionQueryJpaRepositoryAdapter implements SubscriptionQueryR
    }
 
    @Override
-   public Optional<SubscriptionEntity> findById(long id) {
+   public Optional<SubscriptionEntity> findById(UUID id) {
       return subscriptionRepository.findById(id);
    }
 
@@ -45,12 +47,12 @@ public class SubscriptionQueryJpaRepositoryAdapter implements SubscriptionQueryR
    }
 
    @Override
-   public Optional<Long> findIdByCustomerEmail(String email) {
+   public Optional<UUID> findIdByCustomerEmail(String email) {
       return subscriptionRepository.findIdByCustomerUserEmail(email);
    }
 
    @Override
-   public Optional<SubscriptionActor> findSubscriptionActorById(Long subscriptionId) {
+   public Optional<SubscriptionActor> findSubscriptionActorById(UUID subscriptionId) {
       return subscriptionRepository.findSubscriptionActorById(subscriptionId);
    }
 

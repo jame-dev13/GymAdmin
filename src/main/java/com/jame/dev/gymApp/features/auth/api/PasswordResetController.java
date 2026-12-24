@@ -1,7 +1,6 @@
 package com.jame.dev.gymApp.features.auth.api;
 
 import com.jame.dev.gymApp.features.auth.infrastructure.annotation.PublishPasswordResetRequest;
-import com.jame.dev.gymApp.infrastructure.annotation.Minimum;
 import com.jame.dev.gymApp.infrastructure.annotation.NotEmptyNull;
 import com.jame.dev.gymApp.features.auth.api.request.TokenIdResetPasswordRequest;
 import com.jame.dev.gymApp.features.auth.api.request.PasswordResetRequest;
@@ -17,6 +16,8 @@ import org.springframework.web.bind.annotation.*;
 import java.net.URI;
 
 import static jakarta.servlet.http.HttpServletResponse.SC_FOUND;
+
+import java.util.UUID;
 
 @RequestMapping("/auth/passwords")
 @RestController
@@ -42,7 +43,7 @@ public class PasswordResetController {
       @RequestParam("token")
       @NotEmptyNull String token,
       @RequestParam("uid")
-      @Minimum long uid
+      UUID uid
    ) {
       oneTimeTokenService.validateTokenRequest(
          new TokenIdResetPasswordRequest(

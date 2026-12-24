@@ -8,7 +8,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface SubscriberNotificationRepository extends JpaRepository<SubscriberNotificationEntity, UUID> {
-   Optional<SubscriberNotificationEntity> findBySubscriptionId(final long subscriptionId);
+   Optional<SubscriberNotificationEntity> findBySubscriptionId(final UUID subscriptionId);
 
    boolean existsBySubscription(final SubscriptionEntity subscription);
 }

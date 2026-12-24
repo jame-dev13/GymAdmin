@@ -14,6 +14,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Stream;
 
+import java.util.UUID;
+
 @Component
 @RequiredArgsConstructor
 public class AuditLogCrudCustomerResolver implements AuditLogCrudEntityResolver {
@@ -26,21 +28,21 @@ public class AuditLogCrudCustomerResolver implements AuditLogCrudEntityResolver 
    @Override
    public AuditLogCrudPayload resolveUpdate(AuditExecutionContext ctx) {
       if (!(ctx.getResultValue() instanceof CustomerResponse result) || (!(ctx.getInput() instanceof CustomerInputStateModel(
-         long customerId, boolean isSub, boolean hasAddressInfoSettled
+         UUID customerId, boolean isSub, boolean hasAddressInfoSettled
       )))) {
          throw new AuditResolverException("Result type mismatch.");
       }
       return AuditLogCrudPayload.builder()
          .before(
             Map.of(
-               "customerId", customerId,
+               "customerId", customerId.toString(),
                "isSubscriber", isSub,
                "hasAddressInfoSettled", hasAddressInfoSettled
             )
          )
          .after(
             Map.of(
-               "customerId", result.id(),
+               "customerId", result.id().toString(),
                "isSubscriber", result.isSubscriber(),
                "hasAddressInfoSettled", Stream
                   .of(result.addressInfo())

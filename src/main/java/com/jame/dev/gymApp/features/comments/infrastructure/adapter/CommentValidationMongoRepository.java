@@ -18,7 +18,7 @@ public class CommentValidationMongoRepository implements CommentValidationReposi
    }
 
    @Override
-   public boolean existsByIdAndAuthorId(UUID commentId, Long authorId) {
+   public boolean existsByIdAndAuthorId(UUID commentId, UUID authorId) {
       return commentRepository.existsByIdAndAuthorId(commentId, authorId);
    }
 }

@@ -9,23 +9,25 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Set;
 
+import java.util.UUID;
+
 @Repository
 @RequiredArgsConstructor
 public class SubscriptionValidationJpaRepositoryAdapter implements SubscriptionValidationRepository {
    private final SubscriptionRepository subscriptionRepository;
 
    @Override
-   public boolean existsById(long id) {
+   public boolean existsById(UUID id) {
       return subscriptionRepository.existsById(id);
    }
 
    @Override
-   public boolean existsByCustomerId(long customerId) {
+   public boolean existsByCustomerId(UUID customerId) {
       return subscriptionRepository.existsByCustomer_Id(customerId);
    }
 
    @Override
-   public boolean existsByIdAndCustomerEmail(long subscriptionId, String email) {
+   public boolean existsByIdAndCustomerEmail(UUID subscriptionId, String email) {
       return subscriptionRepository.existsByIdAndCustomer_User_Email(subscriptionId, email);
    }
 
@@ -45,7 +47,7 @@ public class SubscriptionValidationJpaRepositoryAdapter implements SubscriptionV
    }
 
    @Override
-   public boolean existsByCustomerIdAndStatusIn(Long customerId, Set<SubscriptionStatus> statuses) {
+   public boolean existsByCustomerIdAndStatusIn(UUID customerId, Set<SubscriptionStatus> statuses) {
       return subscriptionRepository.existsByCustomer_IdAndStatusIn(customerId, statuses);
    }
 }

@@ -18,6 +18,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+import java.util.UUID;
+
 @Slf4j
 @RequiredArgsConstructor
 @Service
@@ -28,7 +30,7 @@ public class RetryPaymentHandler {
    private final StripeCheckoutGateway stripeCheckoutGateway;
 
    public ResponseEntity<PaymentRetryResponse> handleSubscriptionPaymentRetry(final AuthPrincipal principal) {
-      final Long customerId = principal.id();
+      final UUID customerId = principal.id();
       final String sessionId = paymentQueryRepository. findByCustomerIdAndStatus(customerId, PaymentStatus.PENDING)
          .map(Payment::getStripeSessionId)
          .orElseThrow(() -> new PaymentNotFoundException("Payment not found for customer: " + customerId));

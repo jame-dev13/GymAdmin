@@ -16,6 +16,8 @@ import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 
+import java.util.UUID;
+
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -40,8 +42,8 @@ public class LogoutAuditBeforeResolver implements AuditBeforeResolver {
          .findFirst()
          .orElseThrow();
 
-      final Long actorId = jwts.extractUserId(refreshCookie.getValue())
-            .orElse(-1L);
+      final UUID actorId = jwts.extractUserId(refreshCookie.getValue())
+            .orElse(null);
       final String username = jwts.extractSubject(refreshCookie.getValue())
             .orElse("UNKNOWN");
 
@@ -53,6 +55,6 @@ public class LogoutAuditBeforeResolver implements AuditBeforeResolver {
             .operation(AuditAuthOperation.LOGOUT.getOp())
             .build()
       );
-      context.setAuditLogActor(new AuditLogActor(actorId, username));
+      context.setAuditLogActor(new AuditLogActor(String.valueOf(actorId), username));
    }
 }

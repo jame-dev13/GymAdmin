@@ -10,7 +10,6 @@ import com.jame.dev.gymApp.features.customer.application.usecases.mutation.SoftD
 import com.jame.dev.gymApp.features.customer.application.usecases.mutation.UpdateCustomerUseCase;
 import com.jame.dev.gymApp.features.customer.application.usecases.query.GetByIdCustomerUseCase;
 import com.jame.dev.gymApp.features.customer.application.usecases.query.GetPageCustomerUseCase;
-import com.jame.dev.gymApp.infrastructure.annotation.Minimum;
 import com.jame.dev.gymApp.infrastructure.annotation.NotNullObject;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +25,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/app/v1/administration/customers")
@@ -54,7 +55,7 @@ public class CustomerAdministrationController {
    @GetMapping("/{id}")
    public ResponseEntity<CustomerResponse> getCustomer(
       @PathVariable("id")
-      @Minimum final long id) {
+      final UUID id) {
       final CustomerResponse customerResponse = getById.getById(id);
       return ResponseEntity.ok(customerResponse);
    }
@@ -76,7 +77,7 @@ public class CustomerAdministrationController {
    @PutMapping("/{id}")
    public ResponseEntity<CustomerResponse> updateCustomer(
       @PathVariable("id")
-      @Minimum final long id,
+      final UUID id,
       @RequestBody
       @Valid
       @NotNullObject final CustomerRequest request) {
@@ -87,7 +88,7 @@ public class CustomerAdministrationController {
    @DeleteMapping("/{id}")
    public ResponseEntity<Void> deleteCustomer(
       @PathVariable("id")
-      @Minimum final long id) {
+      final UUID id) {
       softDelete.softDeleteById(id);
       return ResponseEntity.noContent().build();
    }

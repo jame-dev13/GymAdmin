@@ -16,12 +16,14 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import java.time.Instant;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.UUID;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
 @ToString
+@EqualsAndHashCode(onlyExplicitlyIncluded = true, cacheStrategy = EqualsAndHashCode.CacheStrategy.LAZY)
 @Builder
 @Entity
 @Table(name = "customers", indexes = {
@@ -36,7 +38,7 @@ public class CustomerEntity {
 
    @Id
    @Setter(AccessLevel.NONE)
-   private Long id;
+   private UUID id;
 
    @MapsId
    @OneToOne(fetch = FetchType.LAZY,
@@ -85,5 +87,6 @@ public class CustomerEntity {
    )
    @Builder.Default
    @JsonIgnore
+   @ToString.Exclude
    private List<SubscriptionEntity> subscriptions = new LinkedList<>();
 }

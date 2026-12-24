@@ -9,9 +9,11 @@ import lombok.Builder;
 import java.math.BigDecimal;
 import java.util.List;
 
+import java.util.UUID;
+
 @Builder
 public record SubscriptionResponse(
-   @JsonProperty("id") Long id,
+   @JsonProperty("id") UUID id,
    @JsonProperty("customerEmail") String customerEmail,
    @JsonProperty("membership") Membership membership,
    @JsonProperty("price") BigDecimal price,

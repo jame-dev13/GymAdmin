@@ -28,7 +28,7 @@ public class CommentDocument {
 
    @Field("authorId")
    @Indexed(name = "comment_author_id_idx")
-   private Long authorId;
+   private UUID authorId;
 
    @Field("from")
    private String from;

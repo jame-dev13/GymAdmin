@@ -20,6 +20,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.util.Map;
 
+import java.util.UUID;
+
 @Component
 @RequiredArgsConstructor
 @Slf4j
@@ -64,7 +66,7 @@ public class CustomAuthorizationFilter extends OncePerRequestFilter {
          }
 
          final String subject = authorizationHelper.extractSubject(access);
-         final long userId = authorizationHelper.extractUserId(access);
+         final UUID userId = authorizationHelper.extractUserId(access);
 
          if (authorizationHelper.validateAccess(new JwtValidationArgument(access, subject, userId))) {
             authorizationHelper.authorizeSubject(subject);

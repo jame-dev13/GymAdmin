@@ -3,9 +3,11 @@ package com.jame.dev.gymApp.features.auth.domain.model;
 import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.UuidGenerator;
 
 import java.time.Instant;
 import java.util.Objects;
+import java.util.UUID;
 
 
 @Entity
@@ -19,9 +21,10 @@ import java.util.Objects;
 public class OneTimeTokenEntity {
 
    @Id
-   @GeneratedValue(strategy = GenerationType.IDENTITY)
+   @GeneratedValue
+   @UuidGenerator(style = UuidGenerator.Style.VERSION_6)
    @Setter(AccessLevel.NONE)
-   private Long id;
+   private UUID id;
 
    @ManyToOne(
       fetch = FetchType.LAZY,

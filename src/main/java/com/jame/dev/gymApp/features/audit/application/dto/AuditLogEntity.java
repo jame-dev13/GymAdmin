@@ -7,6 +7,6 @@ import lombok.Builder;
 @Builder
 public record AuditLogEntity(
    @JsonProperty("type") AuditLogEntityType type,
-   @JsonProperty("entityId") Long entityId
+   @JsonProperty("entityId") String entityId
 ) {
 }

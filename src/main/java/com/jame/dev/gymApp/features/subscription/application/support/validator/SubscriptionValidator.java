@@ -19,6 +19,8 @@ import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 import java.util.Optional;
 
+import java.util.UUID;
+
 @Component
 @RequiredArgsConstructor
 public class SubscriptionValidator {
@@ -26,7 +28,7 @@ public class SubscriptionValidator {
    private final static int WINDOW_DAYS_RENEW = 4;
 
    public SubscriptionEntity validateOnRenew(
-      final long id,
+      final UUID id,
       final SubscriptionRequest input) {
 
       final SubscriptionEntity subscription = subscriptionRepository.findById(id)

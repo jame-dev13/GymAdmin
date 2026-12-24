@@ -5,13 +5,15 @@ import com.jame.dev.gymApp.features.subscription.domain.model.SubscriptionStatus
 
 import java.util.Set;
 
+import java.util.UUID;
+
 public interface SubscriptionValidationRepository {
 
-   boolean existsById(final long id);
+   boolean existsById(final UUID id);
 
-   boolean existsByCustomerId(final long customerId);
+   boolean existsByCustomerId(final UUID customerId);
 
-   boolean existsByIdAndCustomerEmail(final long subscriptionId, final String email);
+   boolean existsByIdAndCustomerEmail(final UUID subscriptionId, final String email);
 
    boolean existsByCustomer(final CustomerEntity customerEntity);
 
@@ -19,5 +21,5 @@ public interface SubscriptionValidationRepository {
 
    boolean existsByCustomerEmailAndStatus(final String username, SubscriptionStatus status);
 
-   boolean existsByCustomerIdAndStatusIn(final Long customerId, Set<SubscriptionStatus> statuses);
+   boolean existsByCustomerIdAndStatusIn(final UUID customerId, Set<SubscriptionStatus> statuses);
 }

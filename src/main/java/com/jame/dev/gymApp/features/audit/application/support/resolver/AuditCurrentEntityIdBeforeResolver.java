@@ -10,6 +10,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
+import java.util.UUID;
+
 @Component
 @RequiredArgsConstructor
 public class AuditCurrentEntityIdBeforeResolver {
@@ -17,7 +19,7 @@ public class AuditCurrentEntityIdBeforeResolver {
    private final SubscriptionQueryRepository subscriptionQueryRepository;
    private final IdentityExtractorService identityExtractor;
 
-   public Long getEntityIdByCurrentAuthentication(final Authentication auth, final AuditLogEntityType type) {
+   public UUID getEntityIdByCurrentAuthentication(final Authentication auth, final AuditLogEntityType type) {
       final String subject = identityExtractor.extract(auth);
       return switch (type) {
          case CUSTOMER -> customerQueryRepository.findIdByUserEmail(subject)
@@ -28,7 +30,7 @@ public class AuditCurrentEntityIdBeforeResolver {
       };
    }
 
-   public Long getEntityIdByCurrentAuthentication(final AuthPrincipal auth, final AuditLogEntityType type) {
+   public UUID getEntityIdByCurrentAuthentication(final AuthPrincipal auth, final AuditLogEntityType type) {
       return switch (type) {
          case USER, CUSTOMER -> auth.id();
          case SUBSCRIPTION -> subscriptionQueryRepository.findIdByCustomerEmail(auth.username())

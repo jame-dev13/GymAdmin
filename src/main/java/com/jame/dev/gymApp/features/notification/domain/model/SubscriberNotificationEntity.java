@@ -10,7 +10,6 @@ import org.hibernate.annotations.DynamicUpdate;
 import org.jspecify.annotations.Nullable;
 
 import java.time.LocalDateTime;
-import java.util.Objects;
 import java.util.UUID;
 
 @Entity
@@ -20,6 +19,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @ToString
 @Builder
+@EqualsAndHashCode(cacheStrategy = EqualsAndHashCode.CacheStrategy.LAZY, onlyExplicitlyIncluded = true)
 @Table(name = "subscriber_notifications")
 @DynamicUpdate
 public class SubscriberNotificationEntity {
@@ -28,6 +28,7 @@ public class SubscriberNotificationEntity {
    @GeneratedValue(strategy = GenerationType.UUID)
    @Column(name = "id", updatable = false, nullable = false, unique = true)
    @Setter(AccessLevel.NONE)
+   @EqualsAndHashCode.Include
    private UUID id;
 
    @ManyToOne(
@@ -60,16 +61,4 @@ public class SubscriberNotificationEntity {
    @Column(name = "notifiable")
    @Builder.Default
    private boolean notifiable = true;
-
-   @Override
-   public boolean equals(Object o) {
-      if (o == null || getClass() != o.getClass()) return false;
-      SubscriberNotificationEntity that = (SubscriberNotificationEntity) o;
-      return Objects.equals(id, that.id);
-   }
-
-   @Override
-   public int hashCode() {
-      return Objects.hashCode(id);
-   }
 }

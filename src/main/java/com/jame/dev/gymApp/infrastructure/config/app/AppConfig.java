@@ -27,6 +27,8 @@ import java.util.Optional;
 
 import static org.springframework.data.web.config.EnableSpringDataWebSupport.PageSerializationMode.VIA_DTO;
 
+import java.util.UUID;
+
 @Configuration
 @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO)
 @EnableJpaAuditing
@@ -109,7 +111,7 @@ public class AppConfig {
                )
             );
 
-         final Long userId = authenticationUserResolver.resolveUserId(authentication);
+         final UUID userId = authenticationUserResolver.resolveUserId(authentication);
 
          return "auth-current:" + userId;
       };

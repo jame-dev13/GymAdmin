@@ -9,10 +9,12 @@ import org.springframework.data.jpa.domain.Specification;
 
 import java.util.Optional;
 
+import java.util.UUID;
+
 public interface UserQueryRepository {
    Page<UserEntity> findAll(final Pageable pageable, final Specification<UserEntity> specification);
    Page<UserMinimalInfoResponse> findAllDeactivated(final Pageable pageable, final String search);
-   Optional<UserEntity> findById(final long id);
+   Optional<UserEntity> findById(final UUID id);
    Optional<UserEntity> findByEmail(final String email);
-   Optional<UserEntity> findDeactivatedById(final long id);
+   Optional<UserEntity> findDeactivatedById(final UUID id);
 }

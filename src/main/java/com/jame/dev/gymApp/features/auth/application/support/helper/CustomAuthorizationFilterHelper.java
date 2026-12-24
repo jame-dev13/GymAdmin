@@ -20,6 +20,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import java.util.UUID;
+
 @Component
 @RequiredArgsConstructor
 public class CustomAuthorizationFilterHelper {
@@ -60,7 +62,7 @@ public class CustomAuthorizationFilterHelper {
               .orElseThrow(() -> new ExtractClaimException("Extraction Failed, unexisting claims."));
    }
 
-   public long extractUserId(final String access) {
+   public UUID extractUserId(final String access) {
       return jwtService.extractUserId(access)
          .orElseThrow(() -> new ExtractClaimException("Extraction Failed, unexisting claims."));
    }

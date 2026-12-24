@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
+import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
@@ -24,13 +25,13 @@ public class AuditLogCheckoutBindResolver implements AuditActionBindResolver {
 
    @Override
    public void resolveIdentity(AuditExecutionContext context) {
-      final Long subscriptionId = Objects.requireNonNull(context.getEntityId(), "Entity id required, but not found.");
+      final UUID subscriptionId = Objects.requireNonNull(context.getEntityId(), "Entity id required, but not found.");
       final SubscriptionActor subscriptionActor = subscriptionQueryRepository.findSubscriptionActorById(subscriptionId)
          .orElseThrow(() -> new NotFoundException("Subscription actor not found for: " + subscriptionId));
 
       context.setAuditLogActor(
          AuditLogActor.builder()
-            .userId(subscriptionActor.ownerId())
+            .userId(subscriptionActor.ownerId().toString())
             .username(subscriptionActor.owerName())
             .build()
       );
