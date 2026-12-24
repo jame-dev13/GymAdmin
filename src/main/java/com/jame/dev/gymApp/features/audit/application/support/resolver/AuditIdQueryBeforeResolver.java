@@ -12,6 +12,8 @@ import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserReposito
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.UUID;
+
 @Component
 @RequiredArgsConstructor
 public class AuditIdQueryBeforeResolver {
@@ -20,7 +22,7 @@ public class AuditIdQueryBeforeResolver {
    private final SubscriptionRepository subscriptionRepository;
    private final RoleMapper roleMapper;
 
-   public Object getStateBeforeOfById(AuditLogEntityType type, long id) {
+   public Object getStateBeforeOfById(AuditLogEntityType type, UUID id) {
       return switch (type) {
          case USER -> userRepository.findById(id)
             .map(u -> UserBeforeUpdateModel.builder()

@@ -17,6 +17,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 @CheckLockProcess
@@ -30,7 +32,7 @@ public class RenewSubscriptionUseCaseService implements RenewSubscriptionUseCase
     @Override
     @Transactional
     @EvictSubsOnUpdate
-    public SubscriptionResponse renew(long id, SubscriptionRequest input) {
+    public SubscriptionResponse renew(UUID id, SubscriptionRequest input) {
         final SubscriptionEntity subscriptionEntity = validator.validateOnRenew(id, input);
 
         final MembershipEntity membership = membershipRepository.findByMembership(input.membership())

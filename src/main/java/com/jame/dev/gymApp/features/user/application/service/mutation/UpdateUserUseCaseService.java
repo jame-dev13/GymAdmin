@@ -20,6 +20,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 @CheckLockProcess
@@ -40,7 +42,7 @@ public class UpdateUserUseCaseService implements UpdateUserUseCase {
       entityId = "#id",
       result = "#result"
    )
-   public UserResponse update(long id, UserUpdateRequest request) {
+   public UserResponse update(UUID id, UserUpdateRequest request) {
       if (userValidationRepository.existsByEmail(request.email()))
          throw new UnrelatedDataAccessException("Trying to edit unrelated user data for: " + request.email());
 

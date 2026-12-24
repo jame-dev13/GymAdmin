@@ -7,13 +7,15 @@ import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 
+import java.util.UUID;
+
 @Component
 public class AuditLogEntityFactory {
 
    AuditLogEntity from(final AuditExecutionContext ctx) {
       return AuditLogEntity.builder()
          .type(Objects.requireNonNullElse(ctx.getAnnotation().entityType(), AuditLogEntityType.NO_SET))
-         .entityId(Objects.requireNonNullElse(ctx.getEntityId(), -1L))
+         .entityId(ctx.getEntityId() != null ? ctx.getEntityId().toString() : "NONE")
          .build();
    }
 

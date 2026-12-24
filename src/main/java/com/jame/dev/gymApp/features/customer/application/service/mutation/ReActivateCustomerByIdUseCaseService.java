@@ -16,6 +16,8 @@ import java.time.Instant;
 import static com.jame.dev.gymApp.application.model.CacheValues.CUSTOMERS;
 import static com.jame.dev.gymApp.features.metrics.infrastructure.cache.CacheMetricValues.OVERVIEW;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 @CheckLockProcess
@@ -26,7 +28,7 @@ public class ReActivateCustomerByIdUseCaseService implements ReActivateCustomerB
     @Override
     @Transactional
     @CacheEvict(value = {CUSTOMERS, OVERVIEW}, allEntries = true)
-    public void reActivateById(long id) {
+    public void reActivateById(UUID id) {
         final CustomerEntity customer = customerQueryRepository.findDeactivatedById(id)
             .orElseThrow(() -> new CustomerNotFoundException("Customer not found, id: " + id));
         customer.setActive(true);

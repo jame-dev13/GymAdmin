@@ -26,6 +26,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 @CheckLockProcess
@@ -47,7 +49,7 @@ public class UpdateSubscriptionUseCaseService implements UpdateSubscriptionUseCa
       entityId = "#id",
       result = "#result"
    )
-   public SubscriptionResponse update(long id, SubscriptionRequest request) {
+   public SubscriptionResponse update(UUID id, SubscriptionRequest request) {
       if (!subscriptionValidationRepository.existsByIdAndCustomerEmail(id, request.customerEmail()))
          throw new UnrelatedDataAccessException("Trying to edit unrelated subscription data for non-owner: " + request.customerEmail());
 

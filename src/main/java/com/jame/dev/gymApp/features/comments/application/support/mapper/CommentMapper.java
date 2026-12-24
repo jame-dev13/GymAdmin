@@ -11,6 +11,8 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Mappings;
 
+import java.util.Objects;
+
 @Mapper(componentModel = "spring")
 public interface CommentMapper {
 
@@ -47,7 +49,7 @@ public interface CommentMapper {
    }
 
    default boolean mapIsOwner(CommentDocument commentDocument, AuthPrincipal principal) {
-      return commentDocument.getAuthorId().longValue() == principal.id();
+      return Objects.equals(commentDocument.getAuthorId(), principal.id());
    }
 
    default boolean mapIsReplyOwner(CommentReply reply, AuthPrincipal principal) {

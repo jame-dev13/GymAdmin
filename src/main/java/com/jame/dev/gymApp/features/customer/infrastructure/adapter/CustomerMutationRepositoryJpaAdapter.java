@@ -9,6 +9,8 @@ import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
 
+import java.util.UUID;
+
 @Repository
 @RequiredArgsConstructor
 public class CustomerMutationRepositoryJpaAdapter implements CustomerMutationRepository {
@@ -30,17 +32,17 @@ public class CustomerMutationRepositoryJpaAdapter implements CustomerMutationRep
    }
 
    @Override
-   public void deleteById(long id) {
+   public void deleteById(UUID id) {
       customerRepository.deleteById(id);
    }
 
    @Override
-   public void hardDeleteById(long id) {
+   public void hardDeleteById(UUID id) {
       customerRepository.hardDeleteById(id);
    }
 
    @Override
-   public void activateCustomerById(long id) {
+   public void activateCustomerById(UUID id) {
       customerRepository.activateById(id);
    }
 }

@@ -26,6 +26,8 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.Set;
 
+import java.util.UUID;
+
 @Component
 @RequiredArgsConstructor
 public class AuthResponsesFactory {
@@ -36,7 +38,7 @@ public class AuthResponsesFactory {
    private final CustomerValidationRepository customerValidationRepository;
 
    public CookieResponse createRefreshCookieResponseFrom(@NonNull final String token) {
-      final long userId = jwtService.extractUserId(token)
+      final UUID userId = jwtService.extractUserId(token)
          .orElseThrow(() -> new ExtractClaimException("Cannot extract 'userId' claim."));
       final String subject = jwtService.extractSubject(token)
          .orElseThrow(() -> new ExtractClaimException("Cannot extract 'subject' claim."));
@@ -47,7 +49,7 @@ public class AuthResponsesFactory {
       return generateCookieResponseFrom(userId, subject);
    }
 
-   public CookieResponse generateCookieResponseFrom(long userId, @NonNull final String subject) {
+   public CookieResponse generateCookieResponseFrom(UUID userId, @NonNull final String subject) {
       final String accessToken = jwtService.generateAccessToken(userId, subject);
       final String refreshToken = jwtService.generateRefreshToken(userId, subject);
 

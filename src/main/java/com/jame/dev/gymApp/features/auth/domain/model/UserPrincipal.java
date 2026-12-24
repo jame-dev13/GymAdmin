@@ -7,25 +7,16 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
+import java.util.UUID;
 
 @Builder
 public record UserPrincipal(
-   Long id,
+   UUID id,
    String name,
    String username,
    String password,
    Collection<? extends GrantedAuthority> authorities
 ) implements UserDetails, AuthPrincipal {
-
-   @Override
-   public Long id() {
-      return id;
-   }
-
-   @Override
-   public String username() {
-      return username;
-   }
 
    @Override
    @NullMarked

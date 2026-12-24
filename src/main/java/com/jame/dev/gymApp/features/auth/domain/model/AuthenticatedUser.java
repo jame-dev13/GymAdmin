@@ -7,13 +7,14 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
 import java.util.Set;
+import java.util.UUID;
 
 @Builder
 public record AuthenticatedUser(
-        @NotNull Long id,
-        @NotBlank String name,
-        @NotNull @NotBlank String email,
-        @NotNull @NotBlank AuthProvider authProvider,
-        @NotNull Set<Role> roles
+   @NotNull UUID id,
+   @NotBlank String name,
+   @NotNull @NotBlank String email,
+   @NotNull @NotBlank AuthProvider authProvider,
+   @NotNull Set<Role> roles
 ) {
 }

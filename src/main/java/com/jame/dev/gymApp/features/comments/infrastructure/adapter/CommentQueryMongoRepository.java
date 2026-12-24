@@ -28,7 +28,7 @@ public class CommentQueryMongoRepository implements CommentQueryRepository {
    }
 
    @Override
-   public Page<CommentDocument> findAllByAuthorId(Long authorId, Pageable pageable, String search) {
+   public Page<CommentDocument> findAllByAuthorId(UUID authorId, Pageable pageable, String search) {
       return commentRepository.searchByAuthor(authorId, pageable, search);
    }
 
@@ -38,7 +38,7 @@ public class CommentQueryMongoRepository implements CommentQueryRepository {
    }
 
    @Override
-   public Optional<CommentDocument> findByIdAndAuthorId(UUID commentId, Long authorId) {
+   public Optional<CommentDocument> findByIdAndAuthorId(UUID commentId, UUID authorId) {
       return commentRepository.findByIdAndAuthorId(commentId, authorId);
    }
 

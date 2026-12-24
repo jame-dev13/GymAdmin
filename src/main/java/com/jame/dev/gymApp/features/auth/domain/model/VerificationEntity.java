@@ -3,8 +3,10 @@ package com.jame.dev.gymApp.features.auth.domain.model;
 import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.UuidGenerator;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @Entity
 @AllArgsConstructor
@@ -18,9 +20,10 @@ import java.time.Instant;
 })
 public class VerificationEntity {
    @Id
-   @GeneratedValue(strategy = GenerationType.IDENTITY)
+   @GeneratedValue
+   @UuidGenerator(style = UuidGenerator.Style.VERSION_6)
    @Setter(AccessLevel.NONE)
-   private Long id;
+   private UUID id;
 
    @OneToOne(
       fetch = FetchType.LAZY,

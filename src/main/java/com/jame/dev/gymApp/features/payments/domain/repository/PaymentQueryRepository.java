@@ -12,15 +12,15 @@ import java.util.UUID;
 
 public interface PaymentQueryRepository {
 
-    Page<Payment> findPaymentPage(final long customerId, final String search, final Pageable pageable);
+    Page<Payment> findPaymentPage(final UUID customerId, final String search, final Pageable pageable);
 
     Optional<Payment> findById(final UUID id);
 
-    Optional<Payment> findByCustomerIdAndStatus(final Long customerId, final PaymentStatus paymentStatus);
+    Optional<Payment> findByCustomerIdAndStatus(final UUID customerId, final PaymentStatus paymentStatus);
 
     Optional<Payment> findByStripeSessionId(final String stripeSessionId);
 
     Page<Payment> findPage(final Specification<PaymentEntity> spec, final Pageable pageable);
 
-    Optional<Payment> findLastPaymentByCustomerId(long customerId);
+    Optional<Payment> findLastPaymentByCustomerId(UUID customerId);
 }

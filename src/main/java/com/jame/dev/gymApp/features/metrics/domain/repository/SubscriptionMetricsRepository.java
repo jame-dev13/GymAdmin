@@ -14,8 +14,10 @@ import org.springframework.data.repository.query.Param;
 import java.time.LocalDate;
 import java.util.List;
 
+import java.util.UUID;
+
 public interface SubscriptionMetricsRepository extends
-   MetricsRepository<SubscriptionEntity, Long> {
+   MetricsRepository<SubscriptionEntity, UUID> {
 
    @NativeQuery("SELECT DISTINCT COUNT(s) AS total FROM subscriptions s WHERE status = 'PAID'")
    TotalSubscriptions countAllSubscriptionDistinct();

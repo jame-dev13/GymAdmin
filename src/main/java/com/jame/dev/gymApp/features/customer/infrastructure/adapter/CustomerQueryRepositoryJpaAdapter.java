@@ -11,6 +11,8 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
+import java.util.UUID;
+
 @Repository
 @RequiredArgsConstructor
 public class CustomerQueryRepositoryJpaAdapter implements CustomerQueryRepository {
@@ -22,7 +24,7 @@ public class CustomerQueryRepositoryJpaAdapter implements CustomerQueryRepositor
    }
 
    @Override
-   public Optional<CustomerEntity> findById(long id) {
+   public Optional<CustomerEntity> findById(UUID id) {
       return customerRepository.findById(id);
    }
 
@@ -32,12 +34,12 @@ public class CustomerQueryRepositoryJpaAdapter implements CustomerQueryRepositor
    }
 
    @Override
-   public Optional<CustomerEntity> findDeactivatedById(long id) {
+   public Optional<CustomerEntity> findDeactivatedById(UUID id) {
       return customerRepository.findDeactivatedById(id);
    }
 
    @Override
-   public Optional<Long> findIdByUserEmail(String email) {
+   public Optional<UUID> findIdByUserEmail(String email) {
       return customerRepository.findIdByUserEmail(email);
    }
 }

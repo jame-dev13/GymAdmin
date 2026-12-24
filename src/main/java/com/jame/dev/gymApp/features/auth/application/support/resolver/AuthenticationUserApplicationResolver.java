@@ -7,10 +7,12 @@ import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 
+import java.util.UUID;
+
 @Component
 public class AuthenticationUserApplicationResolver implements AuthenticationUserResolver {
    @Override
-   public Long resolveUserId(Authentication authentication) {
+   public UUID resolveUserId(Authentication authentication) {
       final var principal = (AuthPrincipal) Objects.requireNonNull(authentication.getPrincipal(), "Authentication is undefined.");
       return principal.id();
    }

@@ -10,7 +10,9 @@ import org.springframework.data.jpa.repository.NativeQuery;
 
 import java.util.List;
 
-public interface EarningMetricsRepository extends MetricsRepository<SubscriptionEntity, Long> {
+import java.util.UUID;
+
+public interface EarningMetricsRepository extends MetricsRepository<SubscriptionEntity, UUID> {
 
    @NativeQuery("""
            SELECT

@@ -20,6 +20,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Set;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 @CheckLockProcess
@@ -37,7 +39,7 @@ public class ReActivateUserByIdUseCaseService implements ReActivateUserByIdUseCa
       entityType = AuditLogEntityType.USER,
       entityId = "#id"
    )
-   public void reActivateById(long id) {
+   public void reActivateById(UUID id) {
       final UserEntity user = userQueryRepository.findDeactivatedById(id)
          .orElseThrow(() -> new UserEntityNotFoundException("User not found."));
       final var inputWrapper = UserRequest.builder()

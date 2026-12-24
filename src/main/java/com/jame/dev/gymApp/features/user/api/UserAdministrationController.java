@@ -9,7 +9,6 @@ import com.jame.dev.gymApp.features.user.api.response.UserResponse;
 import com.jame.dev.gymApp.features.user.application.usecases.mutation.*;
 import com.jame.dev.gymApp.features.user.application.usecases.query.GetByIdUserUseCase;
 import com.jame.dev.gymApp.features.user.application.usecases.query.GetPageUserUseCase;
-import com.jame.dev.gymApp.infrastructure.annotation.Minimum;
 import com.jame.dev.gymApp.infrastructure.annotation.NotNullObject;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +24,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/app/v1/administration/users")
@@ -67,7 +67,7 @@ public class UserAdministrationController {
 
    @GetMapping("/{id}")
    public ResponseEntity<UserResponse> getUser(
-      @PathVariable("id") @Minimum final long id) {
+      @PathVariable("id") final UUID id) {
       return ResponseEntity.ok(getByIdUserUseCase.getById(id));
    }
 
@@ -88,7 +88,7 @@ public class UserAdministrationController {
    @PutMapping("/{id}")
    public ResponseEntity<UserResponse> updateUser(
       @PathVariable("id")
-      @Minimum final long id,
+      final UUID id,
       @RequestBody
       @Valid
       @NotNullObject final UserUpdateRequest userRequest) {
@@ -98,7 +98,7 @@ public class UserAdministrationController {
    @PatchMapping("/{id}/recover")
    public ResponseEntity<Void> recoverUser(
       @PathVariable("id")
-      @Minimum long id) {
+      UUID id) {
       reActivateUserByIdUseCase.reActivateById(id);
       return ResponseEntity.ok().build();
    }
@@ -106,7 +106,7 @@ public class UserAdministrationController {
    @DeleteMapping("/{id}")
    public ResponseEntity<Void> deleteUser(
       @PathVariable("id")
-      @Minimum final long id) {
+      final UUID id) {
       softDeleteUserByIdUseCase.softDeleteById(id);
       return ResponseEntity.noContent().build();
    }
@@ -114,7 +114,7 @@ public class UserAdministrationController {
    @DeleteMapping("/{id}/hard")
    public ResponseEntity<Void> deleteUserHard(
       @PathVariable("id")
-      @Minimum final long id) {
+      final UUID id) {
       hardDeleteUserByIdUseCase.hardDeleteById(id);
       return ResponseEntity.noContent().build();
    }

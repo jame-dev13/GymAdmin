@@ -10,7 +10,9 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.Optional;
 
-public interface VerificationRepository extends JpaRepository<@NonNull VerificationEntity, @NonNull String> {
+import java.util.UUID;
+
+public interface VerificationRepository extends JpaRepository<@NonNull VerificationEntity, @NonNull UUID> {
    Optional<VerificationEntity> findByUser_Email(@NotEmptyNull final String email);
 
    @Query(nativeQuery = true,

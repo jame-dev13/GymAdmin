@@ -10,6 +10,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
+import java.util.UUID;
+
 @Slf4j
 @Component("subscriptionSecurity")
 @RequiredArgsConstructor
@@ -19,7 +21,7 @@ public class SubscriptionSecurity implements SubscriptionOwnershipService {
    private final IdentityExtractorService extractorService;
 
    @Override
-   public boolean isOwner(long id, @NonNull Authentication authentication) {
+   public boolean isOwner(UUID id, @NonNull Authentication authentication) {
       final String authName = extractorService.extract(authentication);
       if (authName == null || authName.isBlank())
          return false;

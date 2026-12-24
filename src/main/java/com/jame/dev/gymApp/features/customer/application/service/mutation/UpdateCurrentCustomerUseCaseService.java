@@ -22,6 +22,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -61,7 +63,7 @@ public class UpdateCurrentCustomerUseCaseService implements UpdateCurrentCustome
       result = "#result"
    )
    public CustomerResponse updateCurrent(AuthPrincipal principal, CustomerUpdateRequest updateRequest) {
-      final long id = principal.id();
+      final UUID id = principal.id();
       final var customer = customerQueryRepository.findById(id)
          .orElseThrow(CustomerNotFoundException::new);
       customer.setPhoneContact(updateRequest.phoneContact());

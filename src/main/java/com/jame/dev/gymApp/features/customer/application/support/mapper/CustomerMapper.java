@@ -16,6 +16,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
+import java.util.UUID;
+
 @Mapper(componentModel = "spring", uses = UserMapper.class, injectionStrategy = InjectionStrategy.CONSTRUCTOR)
 public interface CustomerMapper extends BaseMapper<CustomerEntity, CustomerResponse> {
 
@@ -37,7 +39,7 @@ public interface CustomerMapper extends BaseMapper<CustomerEntity, CustomerRespo
          .orElse(false);
    }
 
-   default @Nullable Long mapSubscriptionId(CustomerEntity entity) {
+   default @Nullable UUID mapSubscriptionId(CustomerEntity entity) {
       return Optional.ofNullable(entity)
          .map(CustomerEntity::getSubscriptions)
          .filter(Predicate.not(List::isEmpty))

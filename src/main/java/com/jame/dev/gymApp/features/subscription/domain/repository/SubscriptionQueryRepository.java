@@ -10,21 +10,23 @@ import org.springframework.data.jpa.domain.Specification;
 import java.util.List;
 import java.util.Optional;
 
+import java.util.UUID;
+
 public interface SubscriptionQueryRepository {
 
    List<SubscriptionEntity> findAll();
 
    Page<SubscriptionEntity> findAll(final Specification<SubscriptionEntity> specification, final Pageable pageable);
 
-   Optional<SubscriptionEntity> findById(final long id);
+   Optional<SubscriptionEntity> findById(final UUID id);
 
    Optional<SubscriptionEntity> findByCustomerEmail(final String email);
 
    Page<SubscriptionEntity> findAllByCustomerEmail(final String email, final Pageable pageable);
 
-   Optional<Long> findIdByCustomerEmail(final String email);
+   Optional<UUID> findIdByCustomerEmail(final String email);
 
-   Optional<SubscriptionActor> findSubscriptionActorById(final Long subscriptionId);
+   Optional<SubscriptionActor> findSubscriptionActorById(final UUID subscriptionId);
 
    List<SubscriptionEndingNotification> findAllSubscriptionEndings();
 

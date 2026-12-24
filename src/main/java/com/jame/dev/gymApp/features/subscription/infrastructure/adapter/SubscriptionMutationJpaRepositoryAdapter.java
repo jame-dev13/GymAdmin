@@ -6,6 +6,8 @@ import com.jame.dev.gymApp.features.subscription.infrastructure.persistence.Subs
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.UUID;
+
 @Repository
 @RequiredArgsConstructor
 public class SubscriptionMutationJpaRepositoryAdapter implements SubscriptionMutationRepository {
@@ -17,7 +19,7 @@ public class SubscriptionMutationJpaRepositoryAdapter implements SubscriptionMut
    }
 
    @Override
-   public void deleteById(long id) {
+   public void deleteById(UUID id) {
       subscriptionRepository.deleteById(id);
    }
 

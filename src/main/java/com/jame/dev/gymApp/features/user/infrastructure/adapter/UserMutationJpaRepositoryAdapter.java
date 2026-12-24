@@ -6,6 +6,8 @@ import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserReposito
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.UUID;
+
 @Repository
 @RequiredArgsConstructor
 public class UserMutationJpaRepositoryAdapter implements UserMutationRepository {
@@ -18,12 +20,12 @@ public class UserMutationJpaRepositoryAdapter implements UserMutationRepository 
    }
 
    @Override
-   public void deleteById(long id) {
+   public void deleteById(UUID id) {
       userRepository.deleteById(id);
    }
 
    @Override
-   public void hardDeleteById(long id) {
+   public void hardDeleteById(UUID id) {
       userRepository.hardDelete(id);
    }
 }

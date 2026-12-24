@@ -5,12 +5,13 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 
 import java.util.Optional;
+import java.util.UUID;
 
-public interface OneTimeTokenRepository extends JpaRepository<OneTimeTokenEntity, Long> {
+public interface OneTimeTokenRepository extends JpaRepository<OneTimeTokenEntity, UUID> {
    @Modifying
-   void deleteByUserId(final long userId);
+   void deleteByUserId(final UUID userId);
 
-   boolean existsByUserId(final long userId);
+   boolean existsByUserId(final UUID userId);
 
-   Optional<OneTimeTokenEntity> findByUserId(final long userId);
+   Optional<OneTimeTokenEntity> findByUserId(final UUID userId);
 }

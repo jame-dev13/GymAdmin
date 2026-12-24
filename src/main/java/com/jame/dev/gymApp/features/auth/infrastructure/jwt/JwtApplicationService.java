@@ -14,6 +14,8 @@ import java.time.Instant;
 import java.util.Date;
 import java.util.Optional;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 public class JwtApplicationService implements JwtService {
@@ -28,12 +30,12 @@ public class JwtApplicationService implements JwtService {
    private static final String EXCEPTION_MESSAGE = "'Can't extract claim, perhaps Jwt Token's expired.'";
 
    @Override
-   public String generateAccessToken(long userId, String username) {
+   public String generateAccessToken(UUID userId, String username) {
       return jwtUtils.buildToken(new JwtArgument(userId, username, expiration));
    }
 
    @Override
-   public String generateRefreshToken(long userId, String username) {
+   public String generateRefreshToken(UUID userId, String username) {
       return jwtUtils.buildToken(new JwtArgument(userId, username, refreshExpiration));
    }
 
@@ -41,13 +43,13 @@ public class JwtApplicationService implements JwtService {
    public boolean isValid(JwtValidationArgument validationArgument) {
       final String token = validationArgument.token();
       final String subject = validationArgument.subject();
-      final long userId = validationArgument.userId();
+      final UUID userId = validationArgument.userId();
       final String subjectExtracted = extractSubject(token)
          .orElseThrow(() -> new ExtractClaimException(EXCEPTION_MESSAGE));
-      final long userIdExtracted = extractUserId(token)
+      final UUID userIdExtracted = extractUserId(token)
          .orElseThrow(() -> new ExtractClaimException(EXCEPTION_MESSAGE));
       final boolean isTokenExpired = isExpired(token);
-      return !isTokenExpired && subject.equals(subjectExtracted) && userId == userIdExtracted;
+      return !isTokenExpired && subject.equals(subjectExtracted) && java.util.Objects.equals(userId, userIdExtracted);
    }
 
    @Override
@@ -75,8 +77,8 @@ public class JwtApplicationService implements JwtService {
    }
 
    @Override
-   public Optional<Long> extractUserId(String token) {
+   public Optional<UUID> extractUserId(String token) {
       return jwtUtils.getClaim(token,
-         claims -> claims.get("userId", Long.class));
+         claims -> UUID.fromString(claims.get("userId", String.class)));
    }
 }

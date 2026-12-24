@@ -22,7 +22,7 @@ public class AuditLogSpecificationRepository implements AuditLogSpecifications {
 
    private final MongoTemplate mongoTemplate;
 
-   private static final Function<Long, Criteria> actorCriteria =
+   private static final Function<String, Criteria> actorCriteria =
       actorId -> Criteria.where("actor.userId").eq(actorId);
 
    @Override
@@ -33,7 +33,7 @@ public class AuditLogSpecificationRepository implements AuditLogSpecifications {
    ) {
       final Query query = new Query();
 
-      query.addCriteria(actorCriteria.apply(authPrincipal.id()));
+      query.addCriteria(actorCriteria.apply(authPrincipal.id().toString()));
 
       if (search != null && !search.isBlank()) {
          query.addCriteria(

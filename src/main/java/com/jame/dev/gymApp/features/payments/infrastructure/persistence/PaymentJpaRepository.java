@@ -18,7 +18,7 @@ public interface PaymentJpaRepository extends JpaRepository<PaymentEntity, UUID>
 
    Optional<PaymentEntity> findByCustomer_User_EmailAndStatus(final String customerEmail, final PaymentStatus paymentStatus);
 
-   Optional<PaymentEntity> findByCustomerIdAndStatus(final Long customerId, final PaymentStatus paymentStatus);
+   Optional<PaymentEntity> findByCustomerIdAndStatus(final UUID customerId, final PaymentStatus paymentStatus);
 
    boolean existsByStripeSessionIdAndStatus(final String sessionId, final PaymentStatus paymentStatus);
 
@@ -61,5 +61,5 @@ public interface PaymentJpaRepository extends JpaRepository<PaymentEntity, UUID>
       final Pageable pageable
    );
 
-   Optional<PaymentEntity> findFirstByCustomer_IdOrderByCreatedAtDesc(Long customerId);
+   Optional<PaymentEntity> findFirstByCustomer_IdOrderByCreatedAtDesc(UUID customerId);
 }

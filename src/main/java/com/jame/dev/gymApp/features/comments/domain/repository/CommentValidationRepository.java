@@ -5,5 +5,5 @@ import java.util.UUID;
 public interface CommentValidationRepository {
    boolean existsById(UUID commentId);
 
-   boolean existsByIdAndAuthorId(UUID commentId, Long authorId);
+   boolean existsByIdAndAuthorId(UUID commentId, UUID authorId);
 }

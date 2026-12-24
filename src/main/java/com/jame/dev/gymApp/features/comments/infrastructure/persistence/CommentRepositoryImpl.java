@@ -17,6 +17,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import java.util.UUID;
+
 @Repository
 @RequiredArgsConstructor
 public class CommentRepositoryImpl implements
@@ -35,7 +37,7 @@ public class CommentRepositoryImpl implements
    }
 
    @Override
-   public Page<CommentDocument> searchByAuthor(Long authorId, Pageable pageable, String search) {
+   public Page<CommentDocument> searchByAuthor(UUID authorId, Pageable pageable, String search) {
       final Query query = new Query(Criteria.where("authorId").is(authorId));
       query.with(pageable);
       applySearchCriteria(query, search);

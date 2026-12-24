@@ -7,14 +7,16 @@ import org.springframework.data.jpa.domain.Specification;
 
 import java.util.Optional;
 
+import java.util.UUID;
+
 public interface CustomerQueryRepository {
    Page<CustomerEntity> findAll(final Specification<CustomerEntity> specification, final Pageable pageable);
 
-   Optional<CustomerEntity> findById(final long id);
+   Optional<CustomerEntity> findById(final UUID id);
 
    Optional<CustomerEntity> findByUserEmail(final String email);
 
-   Optional<CustomerEntity> findDeactivatedById(final long id);
+   Optional<CustomerEntity> findDeactivatedById(final UUID id);
 
-   Optional<Long> findIdByUserEmail(final String email);
+   Optional<UUID> findIdByUserEmail(final String email);
 }

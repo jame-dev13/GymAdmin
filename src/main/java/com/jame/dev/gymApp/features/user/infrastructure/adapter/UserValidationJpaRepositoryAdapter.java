@@ -5,6 +5,8 @@ import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserReposito
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.UUID;
+
 @Repository
 @RequiredArgsConstructor
 public class UserValidationJpaRepositoryAdapter implements UserValidationRepository {
@@ -21,12 +23,12 @@ public class UserValidationJpaRepositoryAdapter implements UserValidationReposit
    }
 
    @Override
-   public boolean existsByIdAndEmail(long id, String email) {
+   public boolean existsByIdAndEmail(UUID id, String email) {
       return userRepository.existsByIdAndEmail(id, email);
    }
 
    @Override
-   public boolean existsByIdAndNotActive(long id) {
+   public boolean existsByIdAndNotActive(UUID id) {
       return userRepository.existsByIdAndActiveFalse(id);
    }
 }

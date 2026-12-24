@@ -13,6 +13,8 @@ import com.jame.dev.gymApp.features.user.domain.repository.UserValidationReposit
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.UUID;
+
 @Component
 @RequiredArgsConstructor
 public class CustomerValidator {
@@ -41,7 +43,7 @@ public class CustomerValidator {
    }
 
    public UserEntity validateUserBeforeCreation(final CustomerCreateRequest request) {
-      final long userId = request.userId();
+      final UUID userId = request.userId();
       if (userValidationRepository.existsByIdAndNotActive(userId)) {
          throw new NoActiveException("User exists but is unactive.");
       }

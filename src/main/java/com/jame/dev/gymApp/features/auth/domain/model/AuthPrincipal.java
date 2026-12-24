@@ -1,9 +1,10 @@
 package com.jame.dev.gymApp.features.auth.domain.model;
 
-public sealed interface AuthPrincipal permits
-UserPrincipal, CustomOAuth2User {
+import java.util.UUID;
 
-   Long id();
+public sealed interface AuthPrincipal permits UserPrincipal, CustomOAuth2User {
+
+   UUID id();
 
    String username();
 }

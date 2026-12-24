@@ -16,6 +16,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
+import java.util.UUID;
+
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -36,7 +38,7 @@ public class SignInAuditAfterResolver implements AuditAfterResolver {
          case SignInRequest ignored -> {
             final var result = evaluator.evaluateAsObject(context.getAnnotation().result(), context.getResult());
             final var res = (SignInResponse) result;
-            final Long userId = jwts.extractUserId(res.access())
+            final UUID userId = jwts.extractUserId(res.access())
                .orElse(null);
             yield AuditAuthenticationResultValue.builder()
                .userId(userId)
@@ -58,6 +60,6 @@ public class SignInAuditAfterResolver implements AuditAfterResolver {
       context.setEntityId(resultValue.userId());
       context.setResultValue(resultValue);
 
-      context.setAuditLogActor(new AuditLogActor(resultValue.userId(), resultValue.performedBy()));
+      context.setAuditLogActor(new AuditLogActor(String.valueOf(resultValue.userId()), resultValue.performedBy()));
    }
 }

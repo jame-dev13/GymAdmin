@@ -6,6 +6,8 @@ import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.UUID;
+
 @Repository
 @RequiredArgsConstructor
 public class CustomerValidationRepositoryJpaAdapter implements CustomerValidationRepository {
@@ -17,12 +19,12 @@ public class CustomerValidationRepositoryJpaAdapter implements CustomerValidatio
    }
 
    @Override
-   public boolean existByIdAndActiveFalse(long id) {
+   public boolean existByIdAndActiveFalse(UUID id) {
       return customerRepository.existsByIdAndActiveFalse(id);
    }
 
    @Override
-   public boolean existsByIdAndUserEmail(long id, String email) {
+   public boolean existsByIdAndUserEmail(UUID id, String email) {
       return customerRepository.existsByIdAndUser_Email(id, email);
    }
 
@@ -32,7 +34,7 @@ public class CustomerValidationRepositoryJpaAdapter implements CustomerValidatio
    }
 
    @Override
-   public boolean existsById(long id) {
+   public boolean existsById(UUID id) {
       return customerRepository.existsById(id);
    }
 }

@@ -20,8 +20,8 @@ public class Payment {
    private PaymentStatus paymentStatus;
    private final PaymentMethod paymentMethod;
    private Instant createdAt;
-   private final Long customerId;
-   private final Long subscriptionId;
+   private final UUID customerId;
+   private final UUID subscriptionId;
 
    public void authorizePayment() {
       if (paymentStatus == PaymentStatus.COMPLETED) {

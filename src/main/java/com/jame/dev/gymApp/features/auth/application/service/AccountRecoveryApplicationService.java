@@ -23,6 +23,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.util.Set;
 
+import java.util.UUID;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -58,7 +60,7 @@ public class AccountRecoveryApplicationService implements AccountRecoveryService
          user.setRoles(roleMapper.toEntitySet(Set.of(Role.USER), roleRepository));
       }
 
-      final long userId = user.getId();
+      final UUID userId = user.getId();
 
       if(customerRepository.existsDeactivatedById(userId)) {
          customerRepository.findDeactivatedById(userId)

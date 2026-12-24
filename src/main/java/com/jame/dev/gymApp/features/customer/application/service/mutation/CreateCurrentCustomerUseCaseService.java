@@ -21,6 +21,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 @CheckLockProcess
@@ -61,7 +63,7 @@ public class CreateCurrentCustomerUseCaseService implements CreateCurrentCustome
       input = "#principal"
    )
    public CustomerResponse createCurrent(AuthPrincipal principal) {
-      final long id = principal.id();
+      final UUID id = principal.id();
       final CustomerCreateRequest request = new CustomerCreateRequest(id);
       final UserEntity userRelated = customerValidator.validateUserBeforeCreation(request);
       final CustomerEntity customer = customerFactory.from(userRelated);

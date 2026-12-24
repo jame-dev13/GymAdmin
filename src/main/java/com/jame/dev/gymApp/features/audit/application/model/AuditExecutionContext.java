@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.lang.reflect.Method;
+import java.util.UUID;
 
 @Builder
 @Getter
@@ -26,7 +27,7 @@ public class AuditExecutionContext {
 
    private Object resultValue;
 
-   private Long entityId;
+   private UUID entityId;
 
    private Object input;
 
