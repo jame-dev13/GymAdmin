@@ -6,7 +6,7 @@ import com.jame.dev.gymApp.features.current.application.response.CurrentUserResp
 import com.jame.dev.gymApp.features.current.application.usecase.GetCurrentUserUseCase;
 import com.jame.dev.gymApp.features.current.infrastructure.cache.CurrentCacheValues;
 import com.jame.dev.gymApp.features.user.application.support.mapper.RoleMapper;
-import com.jame.dev.gymApp.features.user.domain.repository.UserQueryRepository;
+import com.jame.dev.gymApp.features.user.domain.repository.deprecated.UserQueryRepository;
 import com.jame.dev.gymApp.infrastructure.security.lock.CheckLockProcess;
 import com.jame.dev.gymApp.infrastructure.security.lock.LockKeys;
 import lombok.RequiredArgsConstructor;

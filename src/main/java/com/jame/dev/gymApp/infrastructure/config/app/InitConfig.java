@@ -15,8 +15,8 @@ import com.jame.dev.gymApp.features.subscription.infrastructure.persistence.Subs
 import com.jame.dev.gymApp.features.user.api.request.UserRequest;
 import com.jame.dev.gymApp.features.user.application.contract.UserFactory;
 import com.jame.dev.gymApp.features.user.domain.model.Role;
-import com.jame.dev.gymApp.features.user.domain.model.RoleEntity;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.RoleEntity;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserEntity;
 import com.jame.dev.gymApp.features.user.infrastructure.persistence.RoleRepository;
 import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserRepository;
 import com.jame.dev.gymApp.infrastructure.security.token.TokenGeneratorService;

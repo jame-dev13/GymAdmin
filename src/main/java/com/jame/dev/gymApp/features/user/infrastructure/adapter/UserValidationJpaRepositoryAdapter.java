@@ -10,25 +10,26 @@ import java.util.UUID;
 @Repository
 @RequiredArgsConstructor
 public class UserValidationJpaRepositoryAdapter implements UserValidationRepository {
+
    private final UserRepository userRepository;
 
    @Override
-   public boolean existsByEmail(String email) {
+   public boolean existsByEmail(final String email) {
       return userRepository.existsByEmail(email);
    }
 
    @Override
-   public boolean existsAndIsDeactivatedByEmail(String email) {
+   public boolean existsAndIsDeactivatedByEmail(final String email) {
       return userRepository.existsAndIsDeactivatedByEmail(email);
    }
 
    @Override
-   public boolean existsByIdAndEmail(UUID id, String email) {
+   public boolean existsByIdAndEmail(final UUID id, final String email) {
       return userRepository.existsByIdAndEmail(id, email);
    }
 
    @Override
-   public boolean existsByIdAndNotActive(UUID id) {
+   public boolean existsByIdAndNotActive(final UUID id) {
       return userRepository.existsByIdAndActiveFalse(id);
    }
 }

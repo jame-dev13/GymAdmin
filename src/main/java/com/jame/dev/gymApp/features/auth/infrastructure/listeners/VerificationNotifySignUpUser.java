@@ -8,7 +8,7 @@ import com.jame.dev.gymApp.features.auth.domain.repository.VerificationRepositor
 import com.jame.dev.gymApp.features.notification.domain.event.VerificationSenderEvent;
 import com.jame.dev.gymApp.features.user.domain.event.UserRegisteredEvent;
 import com.jame.dev.gymApp.features.user.domain.exception.UserNotFoundException;
-import com.jame.dev.gymApp.features.user.domain.repository.UserQueryRepository;
+import com.jame.dev.gymApp.features.user.domain.repository.deprecated.UserQueryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;

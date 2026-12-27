@@ -1,7 +1,7 @@
 package com.jame.dev.gymApp.features.auth.infrastructure.aspect;
 
 import com.jame.dev.gymApp.domain.exception.EventPublisherException;
-import com.jame.dev.gymApp.features.auth.domain.event.UserNotifiableEvent;
+import com.jame.dev.gymApp.features.auth.domain.event.UserRegisteredEvent;
 import com.jame.dev.gymApp.features.user.api.request.UserRequest;
 import com.jame.dev.gymApp.features.user.api.response.UserResponse;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +28,6 @@ public class VerifyAndNotifyAspect {
       if (!isNotifiable)
          throw new EventPublisherException("Cannot send notification to user for now.");
       applicationEventPublisher
-         .publishEvent(new UserNotifiableEvent(request.email(), request.password()));
+         .publishEvent(new UserRegisteredEvent(request.email(), request.password()));
    }
 }

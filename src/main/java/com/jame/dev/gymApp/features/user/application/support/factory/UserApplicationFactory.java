@@ -2,8 +2,8 @@ package com.jame.dev.gymApp.features.user.application.support.factory;
 
 import com.jame.dev.gymApp.features.auth.api.request.RegisterRequest;
 import com.jame.dev.gymApp.features.user.domain.model.Role;
-import com.jame.dev.gymApp.features.user.domain.model.RoleEntity;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.RoleEntity;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserEntity;
 import com.jame.dev.gymApp.application.support.factories.PageDtoFactory;
 import com.jame.dev.gymApp.features.user.application.contract.UserFactory;
 import com.jame.dev.gymApp.features.user.application.support.mapper.RoleMapper;

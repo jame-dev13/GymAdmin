@@ -1,10 +1,10 @@
 package com.jame.dev.gymApp.user.usecases.query;
 
-import com.jame.dev.gymApp.features.user.api.response.UserResponse;
-import com.jame.dev.gymApp.features.user.application.contract.UserFactory;
+import com.jame.dev.gymApp.features.auth.application.model.AuthProvider;
 import com.jame.dev.gymApp.features.user.application.service.query.GetUserByEmailUseCaseService;
-import com.jame.dev.gymApp.features.user.domain.exception.UserEntityNotFoundException;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
+import com.jame.dev.gymApp.features.user.domain.exception.UserNotFoundException;
+import com.jame.dev.gymApp.features.user.domain.model.Role;
+import com.jame.dev.gymApp.features.user.domain.model.User;
 import com.jame.dev.gymApp.features.user.domain.repository.UserQueryRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -14,49 +14,63 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 @ExtendWith(MockitoExtension.class)
+@DisplayName("UseCase: GetUserByEmailUseCaseService")
 class GetUserByEmailUseCaseServiceTest {
 
-    @Mock
-    private UserQueryRepository userQueryRepository;
+   private static final UUID USER_ID = UUID.fromString("11111111-1111-1111-1111-111111111111");
+   private static final String EMAIL = "john@mail.com";
 
-    @Mock
-    private UserFactory userFactory;
+   @Mock
+   private UserQueryRepository userQueryRepository;
 
-    @InjectMocks
-    private GetUserByEmailUseCaseService service;
+   @InjectMocks
+   private GetUserByEmailUseCaseService service;
 
-    @Test
-    @DisplayName("Should return UserResponse when user exists")
-    void getByEmail_whenUserExists_returnsUserResponse() {
-        var entity = new UserEntity();
-        var response = mock(UserResponse.class);
-        given(userQueryRepository.findByEmail(anyString())).willReturn(Optional.of(entity));
-        given(userFactory.createFromEntity(any(UserEntity.class))).willReturn(response);
+   private User aUser() {
+      return User.builder()
+         .id(USER_ID)
+         .name("John")
+         .email(EMAIL)
+         .provider(AuthProvider.LOCAL)
+         .roles(Set.of(Role.USER))
+         .build();
+   }
 
-        var result = service.getByEmail("test@mail.com");
+   @Test
+   @DisplayName("returns the domain user when the email exists")
+   void getByEmail_whenUserExists_returnsDomainUser() {
+      final User user = aUser();
+      given(userQueryRepository.findByEmail(EMAIL)).willReturn(Optional.of(user));
 
-        assertNotNull(result);
-        verify(userQueryRepository).findByEmail(anyString());
-        verify(userFactory).createFromEntity(any(UserEntity.class));
-        verifyNoMoreInteractions(userQueryRepository, userFactory);
-    }
+      final User result = service.getByEmail(EMAIL);
 
-    @Test
-    @DisplayName("Should throw UserEntityNotFoundException when user not found")
-    void getByEmail_whenUserNotFound_throwsException() {
-        given(userQueryRepository.findByEmail(anyString())).willReturn(Optional.empty());
+      assertSame(user, result);
+      verify(userQueryRepository).findByEmail(EMAIL);
+      verifyNoMoreInteractions(userQueryRepository);
+   }
 
-        assertThrows(UserEntityNotFoundException.class, () -> service.getByEmail("test@mail.com"));
+   @Test
+   @DisplayName("throws UserNotFoundException with the email when no user matches")
+   void getByEmail_whenUserDoesNotExist_throwsUserNotFoundException() {
+      given(userQueryRepository.findByEmail(EMAIL)).willReturn(Optional.empty());
 
-        verify(userQueryRepository).findByEmail(anyString());
-        verifyNoInteractions(userFactory);
-    }
+      final UserNotFoundException exception = assertThrows(
+         UserNotFoundException.class,
+         () -> service.getByEmail(EMAIL));
+
+      assertTrue(exception.getMessage().contains(EMAIL));
+      verify(userQueryRepository).findByEmail(EMAIL);
+      verifyNoMoreInteractions(userQueryRepository);
+   }
 }

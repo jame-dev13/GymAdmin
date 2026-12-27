@@ -1,10 +1,10 @@
 package com.jame.dev.gymApp.user.usecases.query;
 
-import com.jame.dev.gymApp.features.user.api.response.UserResponse;
-import com.jame.dev.gymApp.features.user.application.contract.UserFactory;
-import com.jame.dev.gymApp.features.user.application.service.query.GetUserByIdUseCaseService;
-import com.jame.dev.gymApp.features.user.domain.exception.UserEntityNotFoundException;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
+import com.jame.dev.gymApp.features.auth.application.model.AuthProvider;
+import com.jame.dev.gymApp.features.user.application.service.query.GetUserByIdUCService;
+import com.jame.dev.gymApp.features.user.domain.exception.UserNotFoundException;
+import com.jame.dev.gymApp.features.user.domain.model.Role;
+import com.jame.dev.gymApp.features.user.domain.model.User;
 import com.jame.dev.gymApp.features.user.domain.repository.UserQueryRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -14,49 +14,62 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyLong;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 @ExtendWith(MockitoExtension.class)
+@DisplayName("UseCase: GetUserByIdUCService")
 class GetUserByIdUseCaseServiceTest {
 
-    @Mock
-    private UserQueryRepository userQueryRepository;
+   private static final UUID USER_ID = UUID.fromString("11111111-1111-1111-1111-111111111111");
 
-    @Mock
-    private UserFactory userFactory;
+   @Mock
+   private UserQueryRepository userQueryRepository;
 
-    @InjectMocks
-    private GetUserByIdUseCaseService service;
+   @InjectMocks
+   private GetUserByIdUCService service;
 
-    @Test
-    @DisplayName("Should return UserResponse when user exists")
-    void getById_whenUserExists_returnsUserResponse() {
-        var entity = new UserEntity();
-        var response = mock(UserResponse.class);
-        given(userQueryRepository.findById(anyLong())).willReturn(Optional.of(entity));
-        given(userFactory.createFromEntity(any(UserEntity.class))).willReturn(response);
+   private User aUser() {
+      return User.builder()
+         .id(USER_ID)
+         .name("John")
+         .email("john@mail.com")
+         .provider(AuthProvider.LOCAL)
+         .roles(Set.of(Role.USER))
+         .build();
+   }
 
-        var result = service.getById(1L);
+   @Test
+   @DisplayName("returns the domain user when the id exists")
+   void getById_whenUserExists_returnsDomainUser() {
+      final User user = aUser();
+      given(userQueryRepository.findById(USER_ID)).willReturn(Optional.of(user));
 
-        assertNotNull(result);
-        verify(userQueryRepository).findById(anyLong());
-        verify(userFactory).createFromEntity(any(UserEntity.class));
-        verifyNoMoreInteractions(userQueryRepository, userFactory);
-    }
+      final User result = service.getById(USER_ID);
 
-    @Test
-    @DisplayName("Should throw UserEntityNotFoundException when user not found")
-    void getById_whenUserNotFound_throwsException() {
-        given(userQueryRepository.findById(anyLong())).willReturn(Optional.empty());
+      assertSame(user, result);
+      verify(userQueryRepository).findById(USER_ID);
+      verifyNoMoreInteractions(userQueryRepository);
+   }
 
-        assertThrows(UserEntityNotFoundException.class, () -> service.getById(1L));
+   @Test
+   @DisplayName("throws UserNotFoundException with the id when no user matches")
+   void getById_whenUserDoesNotExist_throwsUserNotFoundException() {
+      given(userQueryRepository.findById(USER_ID)).willReturn(Optional.empty());
 
-        verify(userQueryRepository).findById(anyLong());
-        verifyNoInteractions(userFactory);
-    }
+      final UserNotFoundException exception = assertThrows(
+         UserNotFoundException.class,
+         () -> service.getById(USER_ID));
+
+      assertTrue(exception.getMessage().contains(USER_ID.toString()));
+      verify(userQueryRepository).findById(USER_ID);
+      verifyNoMoreInteractions(userQueryRepository);
+   }
 }

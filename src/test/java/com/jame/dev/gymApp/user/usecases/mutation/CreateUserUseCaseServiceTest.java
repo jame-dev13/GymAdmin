@@ -3,106 +3,171 @@ package com.jame.dev.gymApp.user.usecases.mutation;
 import com.jame.dev.gymApp.domain.exception.NoActiveException;
 import com.jame.dev.gymApp.features.auth.application.model.AuthProvider;
 import com.jame.dev.gymApp.features.auth.domain.exception.AlreadyExistsException;
-import com.jame.dev.gymApp.features.user.api.request.UserRequest;
-import com.jame.dev.gymApp.features.user.api.response.UserResponse;
-import com.jame.dev.gymApp.features.user.application.contract.UserFactory;
-import com.jame.dev.gymApp.features.user.application.service.mutation.CreateUserUseCaseService;
+import com.jame.dev.gymApp.features.user.application.command.UserCreateCommand;
+import com.jame.dev.gymApp.features.user.application.factory.UserAppFactory;
+import com.jame.dev.gymApp.features.user.application.service.mutation.CreateUserUCService;
 import com.jame.dev.gymApp.features.user.domain.model.Role;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
+import com.jame.dev.gymApp.features.user.domain.model.User;
 import com.jame.dev.gymApp.features.user.domain.repository.UserMutationRepository;
 import com.jame.dev.gymApp.features.user.domain.repository.UserValidationRepository;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
-import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Set;
+import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 @ExtendWith(MockitoExtension.class)
+@DisplayName("UseCase: CreateUserUCService")
 class CreateUserUseCaseServiceTest {
 
-    @Mock
-    private UserMutationRepository userMutationRepository;
+   private static final String EMAIL = "john@mail.com";
+   private static final UUID SAVED_ID = UUID.fromString("11111111-1111-1111-1111-111111111111");
+   private static final UUID FACTORY_ID = UUID.fromString("99999999-9999-9999-9999-999999999999");
 
-    @Mock
-    private UserValidationRepository userValidationRepository;
+   @Mock
+   private UserMutationRepository userMutationRepository;
 
-    @Mock
-    private UserFactory userFactory;
+   @Mock
+   private UserValidationRepository userValidationRepository;
 
-    @InjectMocks
-    private CreateUserUseCaseService service;
+   @Mock
+   private UserAppFactory userAppFactory;
 
-    @Captor
-    private ArgumentCaptor<UserEntity> userEntityCaptor;
+   @InjectMocks
+   private CreateUserUCService service;
 
-    private final UserRequest request = UserRequest.builder()
+   private final UserCreateCommand command = UserCreateCommand.builder()
+      .name("John")
+      .email(EMAIL)
+      .password("secret")
+      .authProvider(AuthProvider.LOCAL)
+      .roles(Set.of(Role.USER))
+      .build();
+
+   @Nested
+   @DisplayName("Success path")
+   class SuccessTests {
+
+      @Test
+      @DisplayName("creates and persists the user, returning the id assigned by the repository")
+      void create_whenEmailIsAvailable_persistsAndReturnsSavedId() {
+         final User factoryUser = User.builder()
+            .id(FACTORY_ID)
             .name("John")
-            .email("john@mail.com")
-            .password("secret")
-            .authProvider(AuthProvider.LOCAL)
-            .roles(Set.of(Role.USER))
+            .email(EMAIL)
+            .build();
+         final User savedUser = User.builder()
+            .id(SAVED_ID)
+            .name("John")
+            .email(EMAIL)
             .build();
 
-    @Test
-    @DisplayName("Should create user when email does not exist and is not deactivated")
-    void create_whenUserDoesNotExist_createsAndReturnsResponse() {
-        var entity = new UserEntity();
-        var savedEntity = new UserEntity();
-        var response = mock(UserResponse.class);
+         given(userValidationRepository.existsAndIsDeactivatedByEmail(EMAIL)).willReturn(false);
+         given(userValidationRepository.existsByEmail(EMAIL)).willReturn(false);
+         given(userAppFactory.createUserFromCmd(command)).willReturn(factoryUser);
+         given(userMutationRepository.save(factoryUser)).willReturn(savedUser);
 
-        given(userValidationRepository.existsAndIsDeactivatedByEmail(anyString())).willReturn(false);
-        given(userValidationRepository.existsByEmail(anyString())).willReturn(false);
-        given(userFactory.createFromInput(any(UserRequest.class))).willReturn(entity);
-        given(userMutationRepository.save(any(UserEntity.class))).willReturn(savedEntity);
-        given(userFactory.createFromEntity(any(UserEntity.class))).willReturn(response);
+         final UUID result = service.create(command);
 
-        var result = service.create(request);
+         assertEquals(SAVED_ID, result);
+         verify(userValidationRepository).existsAndIsDeactivatedByEmail(EMAIL);
+         verify(userValidationRepository).existsByEmail(EMAIL);
+         verify(userAppFactory).createUserFromCmd(command);
+         verify(userMutationRepository).save(factoryUser);
+         verifyNoMoreInteractions(userValidationRepository, userAppFactory, userMutationRepository);
+      }
+   }
 
-        assertNotNull(result);
+   @Nested
+   @DisplayName("Email validation conflicts")
+   class ValidationConflictTests {
 
-        verify(userValidationRepository).existsAndIsDeactivatedByEmail(request.email());
-        verify(userValidationRepository).existsByEmail(request.email());
-        verify(userFactory).createFromInput(any(UserRequest.class));
-        verify(userMutationRepository).save(userEntityCaptor.capture());
-        verify(userFactory).createFromEntity(any(UserEntity.class));
-        assertSame(entity, userEntityCaptor.getValue());
-        verifyNoMoreInteractions(userMutationRepository, userValidationRepository, userFactory);
-    }
+      @Test
+      @DisplayName("rejects a deactivated account before checking for any other existing account")
+      void create_whenEmailBelongsToDeactivatedAccount_throwsNoActiveException() {
+         given(userValidationRepository.existsAndIsDeactivatedByEmail(EMAIL)).willReturn(true);
 
-    @Test
-    @DisplayName("Should throw NoActiveException when email is deactivated")
-    void create_whenEmailIsDeactivated_throwsNoActiveException() {
-        given(userValidationRepository.existsAndIsDeactivatedByEmail(anyString())).willReturn(true);
+         final NoActiveException exception = assertThrows(
+            NoActiveException.class,
+            () -> service.create(command));
 
-        assertThrows(NoActiveException.class, () -> service.create(request));
+         assertTrue(exception.getMessage().contains(EMAIL));
+         verify(userValidationRepository).existsAndIsDeactivatedByEmail(EMAIL);
+         verify(userValidationRepository, never()).existsByEmail(anyString());
+         verifyNoMoreInteractions(userValidationRepository);
+         verifyNoInteractions(userAppFactory, userMutationRepository);
+      }
 
-        verify(userValidationRepository).existsAndIsDeactivatedByEmail(request.email());
-        verifyNoMoreInteractions(userValidationRepository);
-        verifyNoInteractions(userFactory, userMutationRepository);
-    }
+      @Test
+      @DisplayName("rejects an active duplicate email")
+      void create_whenEmailAlreadyExists_throwsAlreadyExistsException() {
+         given(userValidationRepository.existsAndIsDeactivatedByEmail(EMAIL)).willReturn(false);
+         given(userValidationRepository.existsByEmail(EMAIL)).willReturn(true);
 
-    @Test
-    @DisplayName("Should throw AlreadyExistsException when email already exists")
-    void create_whenEmailAlreadyExists_throwsAlreadyExistsException() {
-        given(userValidationRepository.existsAndIsDeactivatedByEmail(anyString())).willReturn(false);
-        given(userValidationRepository.existsByEmail(anyString())).willReturn(true);
+         final AlreadyExistsException exception = assertThrows(
+            AlreadyExistsException.class,
+            () -> service.create(command));
 
-        assertThrows(AlreadyExistsException.class, () -> service.create(request));
+         assertTrue(exception.getMessage().contains(EMAIL));
+         verify(userValidationRepository).existsAndIsDeactivatedByEmail(EMAIL);
+         verify(userValidationRepository).existsByEmail(EMAIL);
+         verifyNoMoreInteractions(userValidationRepository);
+         verifyNoInteractions(userAppFactory, userMutationRepository);
+      }
 
-        verify(userValidationRepository).existsAndIsDeactivatedByEmail(request.email());
-        verify(userValidationRepository).existsByEmail(request.email());
-        verifyNoMoreInteractions(userValidationRepository);
-        verifyNoInteractions(userFactory, userMutationRepository);
-    }
+      @Test
+      @DisplayName("stops at the deactivated check and never queries the active-duplicate check")
+      void create_whenDeactivated_shortCircuitsBeforeExistingCheck() {
+         given(userValidationRepository.existsAndIsDeactivatedByEmail(EMAIL)).willReturn(true);
+
+         assertThrows(NoActiveException.class, () -> service.create(command));
+
+         verify(userValidationRepository).existsAndIsDeactivatedByEmail(EMAIL);
+         verify(userValidationRepository, never()).existsByEmail(anyString());
+         verifyNoMoreInteractions(userValidationRepository);
+         verifyNoInteractions(userAppFactory, userMutationRepository);
+      }
+   }
+
+   @Nested
+   @DisplayName("Repository failure propagation")
+   class FailurePropagationTests {
+
+      @Test
+      @DisplayName("propagates an exception raised while saving without creating a second user")
+      void create_whenSaveFails_propagatesException() {
+         final User factoryUser = User.builder().email(EMAIL).build();
+         final IllegalStateException failure = new IllegalStateException("database unavailable");
+
+         given(userValidationRepository.existsAndIsDeactivatedByEmail(anyString())).willReturn(false);
+         given(userValidationRepository.existsByEmail(anyString())).willReturn(false);
+         given(userAppFactory.createUserFromCmd(any(UserCreateCommand.class))).willReturn(factoryUser);
+         given(userMutationRepository.save(factoryUser)).willThrow(failure);
+
+         final IllegalStateException thrown = assertThrows(
+            IllegalStateException.class,
+            () -> service.create(command));
+
+         assertSame(failure, thrown);
+         verify(userMutationRepository).save(factoryUser);
+         verifyNoMoreInteractions(userMutationRepository);
+      }
+   }
 }

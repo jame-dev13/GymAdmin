@@ -6,7 +6,7 @@ import com.jame.dev.gymApp.features.notification.application.dto.EmailDetails;
 import com.jame.dev.gymApp.features.notification.domain.event.EmailDetailsEvent;
 import com.jame.dev.gymApp.features.notification.domain.model.HtmlTemplates;
 import com.jame.dev.gymApp.features.user.domain.exception.UserNotFoundException;
-import com.jame.dev.gymApp.features.user.domain.repository.UserQueryRepository;
+import com.jame.dev.gymApp.features.user.domain.repository.deprecated.UserQueryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;

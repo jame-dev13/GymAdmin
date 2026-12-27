@@ -1,6 +1,6 @@
 package com.jame.dev.gymApp.features.auth.application.contract;
 
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserEntity;
 import com.jame.dev.gymApp.features.auth.api.request.TokenIdResetPasswordRequest;
 import com.jame.dev.gymApp.features.auth.api.request.PasswordResetRequest;
 

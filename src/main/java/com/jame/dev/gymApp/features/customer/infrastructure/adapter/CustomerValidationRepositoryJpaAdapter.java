@@ -2,7 +2,7 @@ package com.jame.dev.gymApp.features.customer.infrastructure.adapter;
 
 import com.jame.dev.gymApp.features.customer.domain.repository.CustomerValidationRepository;
 import com.jame.dev.gymApp.features.customer.infrastructure.persistence.CustomerRepository;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
