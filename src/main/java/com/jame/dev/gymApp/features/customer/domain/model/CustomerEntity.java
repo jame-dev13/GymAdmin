@@ -3,7 +3,7 @@ package com.jame.dev.gymApp.features.customer.domain.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.jame.dev.gymApp.features.subscription.domain.model.SubscriptionEntity;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserEntity;
 import jakarta.persistence.*;
 import jakarta.persistence.CascadeType;
 import lombok.*;

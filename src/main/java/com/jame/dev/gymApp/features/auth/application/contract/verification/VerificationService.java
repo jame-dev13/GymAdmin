@@ -2,7 +2,7 @@ package com.jame.dev.gymApp.features.auth.application.contract.verification;
 
 import com.jame.dev.gymApp.features.auth.api.request.VerificationRequest;
 import com.jame.dev.gymApp.features.auth.domain.model.VerificationEntity;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserEntity;
 import com.jame.dev.gymApp.infrastructure.annotation.EmailValid;
 import com.jame.dev.gymApp.infrastructure.annotation.NotEmptyNull;
 import jakarta.validation.Valid;

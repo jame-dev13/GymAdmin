@@ -8,10 +8,10 @@ import com.jame.dev.gymApp.features.current.application.request.CurrentUserUpdat
 import com.jame.dev.gymApp.features.current.application.usecase.UpdateCurrentUserInfoUseCase;
 import com.jame.dev.gymApp.features.current.infrastructure.annotation.MakeSilentlyAuthentication;
 import com.jame.dev.gymApp.features.current.infrastructure.cache.EvictCurrentOnMutation;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
-import com.jame.dev.gymApp.features.user.domain.repository.UserMutationRepository;
-import com.jame.dev.gymApp.features.user.domain.repository.UserQueryRepository;
-import com.jame.dev.gymApp.features.user.domain.repository.UserValidationRepository;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserEntity;
+import com.jame.dev.gymApp.features.user.domain.repository.deprecated.UserMutationRepository;
+import com.jame.dev.gymApp.features.user.domain.repository.deprecated.UserQueryRepository;
+import com.jame.dev.gymApp.features.user.domain.repository.deprecated.UserValidationRepository;
 import com.jame.dev.gymApp.infrastructure.security.lock.CheckLockProcess;
 import com.jame.dev.gymApp.infrastructure.security.lock.LockKeys;
 import jakarta.servlet.http.HttpServletRequest;

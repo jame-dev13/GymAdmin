@@ -9,25 +9,47 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.mockito.ArgumentMatchers.anyLong;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.BDDMockito.willThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 @ExtendWith(MockitoExtension.class)
+@DisplayName("UseCase: HardDeleteUserByIdUseCaseService")
 class HardDeleteUserByIdUseCaseServiceTest {
 
-    @Mock
-    private UserMutationRepository userMutationRepository;
+   private static final UUID USER_ID = UUID.fromString("11111111-1111-1111-1111-111111111111");
 
-    @InjectMocks
-    private HardDeleteUserByIdUseCaseService service;
+   @Mock
+   private UserMutationRepository userMutationRepository;
 
-    @Test
-    @DisplayName("Should call repository hardDeleteById")
-    void hardDeleteById_callsRepositoryHardDeleteById() {
-        service.hardDeleteById(1L);
+   @InjectMocks
+   private HardDeleteUserByIdUseCaseService service;
 
-        verify(userMutationRepository).hardDeleteById(anyLong());
-        verifyNoMoreInteractions(userMutationRepository);
-    }
+   @Test
+   @DisplayName("delegates the hard delete to the repository with the exact user id")
+   void hardDeleteById_delegatesToRepositoryHardDelete() {
+      service.hardDeleteById(USER_ID);
+
+      verify(userMutationRepository).hardDeleteById(USER_ID);
+      verifyNoMoreInteractions(userMutationRepository);
+   }
+
+   @Test
+   @DisplayName("propagates repository errors to the caller")
+   void hardDeleteById_whenRepositoryFails_propagatesException() {
+      final IllegalStateException failure = new IllegalStateException("delete failed");
+      willThrow(failure).given(userMutationRepository).hardDeleteById(USER_ID);
+
+      final IllegalStateException thrown = assertThrows(
+         IllegalStateException.class,
+         () -> service.hardDeleteById(USER_ID));
+
+      assertSame(failure, thrown);
+      verify(userMutationRepository).hardDeleteById(USER_ID);
+      verifyNoMoreInteractions(userMutationRepository);
+   }
 }

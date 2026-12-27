@@ -13,7 +13,7 @@ import com.jame.dev.gymApp.features.auth.domain.exception.AuthenticationAttemptF
 import com.jame.dev.gymApp.features.auth.domain.model.UserPrincipal;
 import com.jame.dev.gymApp.features.auth.infrastructure.annotation.RegisterFlow;
 import com.jame.dev.gymApp.features.user.application.contract.UserFactory;
-import com.jame.dev.gymApp.features.user.domain.repository.UserMutationRepository;
+import com.jame.dev.gymApp.features.user.domain.repository.deprecated.UserMutationRepository;
 import com.jame.dev.gymApp.infrastructure.cache.BlacklistService;
 import com.jame.dev.gymApp.infrastructure.security.lock.CheckLockProcess;
 import lombok.RequiredArgsConstructor;

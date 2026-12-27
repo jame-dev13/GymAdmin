@@ -11,7 +11,7 @@ import com.jame.dev.gymApp.features.auth.domain.exception.VerificationNotFoundEx
 import com.jame.dev.gymApp.features.auth.domain.model.VerificationEntity;
 import com.jame.dev.gymApp.features.auth.domain.repository.VerificationRepository;
 import com.jame.dev.gymApp.features.metrics.infrastructure.cache.CacheMetricValues;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserEntity;
 import com.jame.dev.gymApp.infrastructure.annotation.EmailValid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

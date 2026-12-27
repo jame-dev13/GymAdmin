@@ -6,8 +6,8 @@ import com.jame.dev.gymApp.features.auth.domain.repository.AuthenticationChecksQ
 import com.jame.dev.gymApp.features.user.application.support.mapper.RoleMapper;
 import com.jame.dev.gymApp.features.user.domain.exception.UserEntityNotFoundException;
 import com.jame.dev.gymApp.features.user.domain.exception.UserNotVerifiedException;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
-import com.jame.dev.gymApp.features.user.domain.repository.UserQueryRepository;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserEntity;
+import com.jame.dev.gymApp.features.user.domain.repository.deprecated.UserQueryRepository;
 import com.jame.dev.gymApp.infrastructure.security.lock.CheckLockProcess;
 import com.jame.dev.gymApp.infrastructure.security.lock.LockKeys;
 import lombok.NonNull;

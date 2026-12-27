@@ -8,12 +8,10 @@ import com.jame.dev.gymApp.features.audit.application.model.AuditExecutionContex
 import com.jame.dev.gymApp.features.audit.domain.model.AuditLogAction;
 import com.jame.dev.gymApp.features.audit.infrastructure.audit_strategy.AuditAfterResolver;
 import com.jame.dev.gymApp.features.auth.api.request.RegisterRequest;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
-import com.jame.dev.gymApp.features.user.domain.repository.UserQueryRepository;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserEntity;
+import com.jame.dev.gymApp.features.user.domain.repository.deprecated.UserQueryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-
-import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor

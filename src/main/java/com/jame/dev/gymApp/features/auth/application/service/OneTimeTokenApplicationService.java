@@ -6,7 +6,7 @@ import com.jame.dev.gymApp.features.auth.domain.exception.ExpiredException;
 import com.jame.dev.gymApp.features.auth.domain.exception.UnverifiedOTTException;
 import com.jame.dev.gymApp.features.user.domain.exception.UserEntityNotFoundException;
 import com.jame.dev.gymApp.features.auth.domain.model.OneTimeTokenEntity;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserEntity;
 import com.jame.dev.gymApp.features.auth.api.request.TokenIdResetPasswordRequest;
 import com.jame.dev.gymApp.features.auth.api.request.PasswordResetRequest;
 import com.jame.dev.gymApp.features.auth.domain.repository.OneTimeTokenRepository;

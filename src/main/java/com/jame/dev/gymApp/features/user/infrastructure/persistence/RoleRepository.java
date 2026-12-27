@@ -1,6 +1,5 @@
 package com.jame.dev.gymApp.features.user.infrastructure.persistence;
 
-import com.jame.dev.gymApp.features.user.domain.model.RoleEntity;
 import com.jame.dev.gymApp.features.user.domain.model.Role;
 import lombok.NonNull;
 import org.springframework.data.jpa.repository.JpaRepository;

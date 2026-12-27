@@ -1,7 +1,7 @@
 package com.jame.dev.gymApp.features.user.application.usecases.query;
 
-import com.jame.dev.gymApp.features.user.api.response.UserResponse;
+import com.jame.dev.gymApp.features.user.domain.model.User;
 
 public interface GetByEmailUserUseCase {
-   UserResponse getByEmail(String email);
+   User getByEmail(String email);
 }

@@ -4,7 +4,7 @@ import com.jame.dev.gymApp.application.support.factories.Factory;
 import com.jame.dev.gymApp.features.customer.api.response.CustomerResponse;
 import com.jame.dev.gymApp.features.customer.application.dto.CustomerFactoryDtoInput;
 import com.jame.dev.gymApp.features.customer.domain.model.CustomerEntity;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
+import com.jame.dev.gymApp.features.user.infrastructure.persistence.UserEntity;
 
 public interface CustomerFactory extends Factory<CustomerEntity, CustomerResponse, CustomerFactoryDtoInput> {
    default CustomerEntity from(UserEntity user) {

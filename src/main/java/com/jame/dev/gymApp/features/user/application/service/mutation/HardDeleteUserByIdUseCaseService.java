@@ -3,7 +3,7 @@ package com.jame.dev.gymApp.features.user.application.service.mutation;
 import com.jame.dev.gymApp.features.audit.domain.model.AuditLogAction;
 import com.jame.dev.gymApp.features.audit.domain.model.AuditLogEntityType;
 import com.jame.dev.gymApp.features.audit.infrastructure.annotation.AuditLog;
-import com.jame.dev.gymApp.features.user.application.usecases.mutation.HardDeleteUserByIdUseCase;
+import com.jame.dev.gymApp.features.user.application.usecases.mutation.HardDeleteUserByIdUC;
 import com.jame.dev.gymApp.features.user.domain.repository.UserMutationRepository;
 import com.jame.dev.gymApp.features.user.infrastructure.annotations.EvictUsersOnHDelete;
 import com.jame.dev.gymApp.infrastructure.security.lock.CheckLockProcess;
@@ -16,7 +16,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 @CheckLockProcess
-public class HardDeleteUserByIdUseCaseService implements HardDeleteUserByIdUseCase {
+public class HardDeleteUserByIdUseCaseService implements HardDeleteUserByIdUC {
    private final UserMutationRepository userMutationRepository;
 
    @Override

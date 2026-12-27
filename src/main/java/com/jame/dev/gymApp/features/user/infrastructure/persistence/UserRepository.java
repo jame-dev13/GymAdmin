@@ -2,7 +2,6 @@ package com.jame.dev.gymApp.features.user.infrastructure.persistence;
 
 import com.jame.dev.gymApp.domain.repository.CustomJpaRepository;
 import com.jame.dev.gymApp.features.user.api.response.UserMinimalInfoResponse;
-import com.jame.dev.gymApp.features.user.domain.model.UserEntity;
 import lombok.NonNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -83,4 +82,8 @@ public interface UserRepository extends CustomJpaRepository<UserEntity, UUID> {
    boolean existsByIdAndActiveFalse(@Param("id") final UUID id);
 
    boolean existsByIdAndEmail(final UUID id, final String email);
+
+   @Modifying(clearAutomatically = true, flushAutomatically = true)
+   @NativeQuery("UPDATE users SET active = true WHERE id = :id")
+   void recoverById(@Param("id") final UUID id);
 }
